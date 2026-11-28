@@ -15,15 +15,16 @@ inline void drawSquare (game_vertex *vertices,
                         float offsetX,
                         float offsetY)
 {
-    float centerX     = GLOBAL_WIDTH * scale + offsetX;
-    float centerY     = GLOBAL_HEIGHT * scale + offsetY;
-
+    float centerX     = GLOBAL_WIDTH  * scale + offsetX; //350
+    float centerY     = GLOBAL_HEIGHT * scale + offsetY; //197
+    
+    //Calculate the four indices
     float minX        = centerX - side;
     float maxX        = centerX + side;
-
     float minY        = centerY - side;
     float maxY        = centerY + side;
 
+    //Create two triangles that form a square
     game_vertex v1 = {{minX, minY, 0.0f, 1.0f }, color, {0.0f, 0.0f} };
     vertices[(*vertexCount)++] = v1;
 

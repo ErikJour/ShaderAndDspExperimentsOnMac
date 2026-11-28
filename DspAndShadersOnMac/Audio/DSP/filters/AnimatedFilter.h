@@ -18,7 +18,10 @@ struct AnimatedFilter {
         for (UInt32 i = 0; i < inNumberFrames; ++i) {
 
             const float input          = (leftChannel)[i];
-            const float output         = feedForwardFilter(input, dn1, 0.5f, -0.7f);
+            const float output         = feedForwardFilter(input,
+                                                           dn1,
+                                                           0.5f,
+                                                           -0.7f);
             dn1                        = input;
             //=================================
             //Buffer assignment
@@ -29,7 +32,10 @@ struct AnimatedFilter {
         }
     }
 
-    static float feedForwardFilter(float input, float delayedInput, float a0, float a1) {
+    static float feedForwardFilter(float input,
+                                   float delayedInput,
+                                   float a0,
+                                   float a1) {
 
         return (input * a0) + (delayedInput * a1);
 
