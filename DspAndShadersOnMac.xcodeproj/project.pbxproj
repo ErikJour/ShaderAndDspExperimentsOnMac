@@ -37,6 +37,7 @@
 		E30B6EF830ADDD8600BA27C3 /* Exceptions for "DspAndShadersOnMac" folder in "DspAndShadersOnMacApp" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				CMakeLists.txt,
 				"images/Pattern _03.png",
 				images/Pattern_01.png,
 				images/Pattern_02.png,

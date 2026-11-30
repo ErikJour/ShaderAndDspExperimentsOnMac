@@ -6,7 +6,6 @@
 
 #include <AudioToolbox/AudioToolbox.h>
 #include <atomic>
-#import  "DSP/data/AnimatedFFT.h"
 #include "DSP/generators/AnimatedOscillator.h"
 #include "DSP/generators/AnimatedNoise.h"
 #include "DSP/effects/AnimatedDelay.h"
@@ -20,7 +19,6 @@ struct MyRenderer
     AudioUnit           outputUnit{nullptr};
     double              startingFrameCount{0.0};
     double              sampleRate {};
-    AnimatedFFT         fft[2];
     UInt32              currentSample{};
     Oscillator          osc{};
     NoiseGenerator      noise{};
@@ -30,12 +28,10 @@ struct MyRenderer
     AnimatedGain        gain{};
     bool                onOff{false};
 
-    void prepareToPlay(double newSampleRate, UInt32 maxFrames)
+    void prepareToPlay(double newSampleRate, UInt32 /*maxFrames*/)
     {
         sampleRate = newSampleRate;
-        startingFrameCount = 0.0f;
-        fft[0].reset();
-        fft[1].reset();
+        startingFrameCount = 0;
         onOff = false;
     }
 };

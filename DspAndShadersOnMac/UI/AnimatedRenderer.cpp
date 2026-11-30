@@ -64,20 +64,20 @@ void AnimatedRenderer::BuildShaders()
 void AnimatedRenderer::BuildBuffers()
 {
  
-    NS::UInteger page             = getpagesize();
-    NS::UInteger raw              = (NS::UInteger)GLOBAL_WIDTH * GLOBAL_HEIGHT * sizeof(game_vertex);
+    auto page = static_cast<unsigned long>(getpagesize());
+    auto raw  = static_cast<NS::UInteger>(GLOBAL_WIDTH * GLOBAL_HEIGHT * sizeof(game_vertex));
     NS::UInteger vertexBufferSize = (raw + page - 1) & ~(page - 1);
 
  
-    for (int i = 0; i < kMaxFramesInFlight; i++) {
+    for (size_t i = 0; i < kMaxFramesInFlight; i++) {
         
         //We allocate a pointer to hold a buffer
-        auto *buf     = (VertexBuffer *)malloc(sizeof(VertexBuffer));
+        auto *buf     = static_cast<VertexBuffer*>(malloc(sizeof(VertexBuffer)));
         
         //The buffer's position and color can be stored in here
-        buf->vertices = (game_vertex *)mmap(nullptr, vertexBufferSize,
+        buf->vertices = static_cast<game_vertex*>(mmap(nullptr, vertexBufferSize,
                                             PROT_READ | PROT_WRITE,
-                                            MAP_PRIVATE | MAP_ANON, -1, 0);
+                                            MAP_PRIVATE | MAP_ANON, -1, 0));
         
         //Put this into a game render command
         mGameRenderCommands.vertexBuffer[i] = buf;
@@ -116,6 +116,16 @@ void AnimatedRenderer::Draw(MTK::View *view) {
                blue,
                0,
                0);
+
+
+    drawCircle(vertices,
+               &vertexCount,
+               sideLength,
+               blue,
+               -300,
+               -147);
+
+
     
     uint32_t squareACount = vertexCount - squareAStart;
    
@@ -152,9 +162,9 @@ void AnimatedRenderer::Draw(MTK::View *view) {
     
     // PASS UNIFORMS TO FRAGMENT SHADER AT INDEX 11
     mAudioData           = mAudioRenderer->data.outputData;
-    mUniforms.audioData += mAudioData * 0.05;;
+    mUniforms.audioData += mAudioData * 0.05f;
         
-    mUniforms.viewportSize = (vector_float2){   GLOBAL_WIDTH,
+    mUniforms.viewportSize = vector_float2 {   GLOBAL_WIDTH,
                                                 GLOBAL_HEIGHT };
     
     mUniforms.materialId = MAT_BOTTOM_LEFT;
@@ -195,12 +205,12 @@ void AnimatedRenderer::Draw(MTK::View *view) {
 
 }
 
-void AnimatedRenderer::MouseDown(float x, float y)
+void AnimatedRenderer::MouseDown(float /*x*/, float /*y*/)
 {
     setBottomLeftClicked(true);
 }
 
-void AnimatedRenderer::MouseUp(float x, float y)
+void AnimatedRenderer::MouseUp(float /*x*/, float /*y*/)
 {
     setBottomLeftClicked(false);
     mAudioRenderer->onOff = false;

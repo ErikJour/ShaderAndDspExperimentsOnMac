@@ -7,6 +7,7 @@
 
 
 void renderAudio(MyRenderer* renderer);
+void startAudio(MyRenderer* renderer);
 void stopAudio(MyRenderer* renderer);
 
 

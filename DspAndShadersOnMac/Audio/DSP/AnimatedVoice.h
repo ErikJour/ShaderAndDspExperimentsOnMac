@@ -16,15 +16,15 @@ float gainFactor = 0.9f;
 //======================================================================================
 inline void renderVoice(MyRenderer *renderer, AudioBufferList *ioData, UInt32 inNumberFrames) {
 
-    auto *leftChannel  = (Float32 *) ioData->mBuffers[0].mData;
-    auto *rightChannel = (Float32 *) ioData->mBuffers[1].mData;
+    auto *leftChannel  = static_cast<float*>(ioData->mBuffers[0].mData);
+    auto *rightChannel = static_cast<float*>(ioData->mBuffers[1].mData);
 
     float silence = 0.0f;
     
     float average = 0.0f;
 
     
-        for (int frame = 0; frame < inNumberFrames; ++frame) {
+        for (UInt32 frame = 0; frame < inNumberFrames; ++frame) {
             
             float oscSample       = renderer->osc.nextValue();
             float noiseSample     = renderer->noise.nextValue() * silence;

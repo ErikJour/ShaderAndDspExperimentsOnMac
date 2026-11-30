@@ -60,7 +60,7 @@ struct AnimatedDelay {
     void clearBuffer()
     {
         for (int i = 0; i < mDelayBufferLength; i++) {
-            mDelayBuffer[i] = 0.0f;
+            mDelayBuffer[static_cast<size_t>(i)] = 0.0f;
         }
     }
 

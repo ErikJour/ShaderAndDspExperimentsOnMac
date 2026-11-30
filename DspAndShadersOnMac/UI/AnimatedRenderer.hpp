@@ -32,23 +32,23 @@ public:
     void MouseDown(float x, float y);
     void MouseUp(float x, float y);
     void setBottomLeftClicked(bool clicked);
-    void setBottomRightClicked(bool clicked);
-    void setTopLeftClicked(bool clicked);
-    void setTopRightClicked(bool clicked);
+//    void setBottomRightClicked(bool clicked);
+//    void setTopLeftClicked(bool clicked);
+//    void setTopRightClicked(bool clicked);
    
 private:
     MTL::Device*                                 mDevice;
     std::array<NS::SharedPtr<MTL::Buffer>,
                             kMaxFramesInFlight>  mVertexBuffers;
     MTL::CommandQueue*                           mCommandQueue;
-    MTL::RenderPipelineState*                    mPipelineState;
-    GameRenderCommands                           mGameRenderCommands;
+    MTL::RenderPipelineState*                    mPipelineState{};
+    GameRenderCommands                           mGameRenderCommands{};
     Uniforms                                     mUniforms{};
     MyRenderer*                                  mAudioRenderer;
-    UInt32                                       mX{0};
+//    UInt32                                       mX{0};
     dispatch_semaphore_t                         mFrameBoundarySemaphore;
     uint32_t                                     mCurrentFrameIndex;
-    float                                        mAudioData;
+    float                                        mAudioData{};
 };
 
 

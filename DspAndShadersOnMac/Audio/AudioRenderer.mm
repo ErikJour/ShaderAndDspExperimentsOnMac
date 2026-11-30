@@ -36,13 +36,13 @@ void prepareToPlay(MyRenderer* renderer)
 }
 
 OSStatus processBlock(void *inRefCon,
-                      AudioUnitRenderActionFlags *ioActionFlags,
-                      const AudioTimeStamp *inTimeStamp,
-                      UInt32 inBusNumber,
+                      AudioUnitRenderActionFlags */*ioActionFlags*/,
+                      const AudioTimeStamp */*inTimeStamp*/,
+                      UInt32 /*inBusNumber*/,
                       UInt32 inNumberFrames,
                       AudioBufferList *ioData)
 {
-    auto *renderer = (MyRenderer*) inRefCon;
+    auto *renderer = static_cast<MyRenderer*>(inRefCon);
 
     renderVoice(renderer, ioData, inNumberFrames);
 
@@ -151,10 +151,15 @@ void renderAudio(MyRenderer* renderer)
                "Could not start output unit");
 }
 
+void startAudio(MyRenderer* renderer) {
+    printf("Starting Audio Engine");
+    renderAudio(renderer);
+}
+
 
 void stopAudio(MyRenderer* renderer)
 {
-    printf("Stopping");
+    printf("Stopping Audio Engine");
     AudioOutputUnitStop(renderer->outputUnit);
     AudioUnitUninitialize(renderer->outputUnit);
     AudioComponentInstanceDispose(renderer->outputUnit);

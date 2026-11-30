@@ -25,14 +25,16 @@ static UInt32 clickCount = 0;
     //Mouse hit locations
     double clickedX = event.locationInWindow.x;
     double clickedY = event.locationInWindow.y;
-    _renderer->MouseDown(clickedX, clickedY);
+    _renderer->MouseDown(static_cast<float>(clickedX),
+                         static_cast<float>(clickedY));
     
 }
 
 - (void) mouseUp:(NSEvent *) event {
     double clickedX = event.locationInWindow.x;
     double clickedY = event.locationInWindow.y;
-    _renderer->MouseUp(clickedX, clickedY);
+    _renderer->MouseUp(static_cast<float>(clickedX),
+                            static_cast<float>(clickedY));
 }
 
 - (void)mouseMoved:(NSEvent*)event   { std::cout << event.locationInWindow.x << std::endl; }

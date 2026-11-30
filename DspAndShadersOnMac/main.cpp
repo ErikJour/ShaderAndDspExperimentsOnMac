@@ -9,7 +9,7 @@
 #define MTK_PRIVATE_IMPLEMENTATION
 #define CA_PRIVATE_IMPLEMENTATION
 #include <Foundation/Foundation.hpp>
-#include "metal-cpp-extensions/AppKit/AppKit.hpp"
+#include "AppKit/AppKit.hpp"
 #include <iostream>
 #include "UI/AnimatedDelegate.h"
 

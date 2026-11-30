@@ -27,7 +27,7 @@ struct Oscillator {
 
     float nextValue()
     {
-        auto sine = (Float32) sin(2 * M_PI * phase);
+        auto sine = static_cast<float>(sin(2 * M_PI * phase));
         
         phase += increment;
         

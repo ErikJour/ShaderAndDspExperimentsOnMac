@@ -18,8 +18,9 @@ AppDelegate::~AppDelegate() {
 
 void AppDelegate::applicationDidFinishLaunching(NS::Notification* notification)
 {
-    
-    renderAudio(&mAudioRenderer);
+
+//    startAudio(&mAudioRenderer);
+
     mDevice = MTL::CreateSystemDefaultDevice();
     
     CGRect screenRect = CGDisplayBounds(CGMainDisplayID());
@@ -39,10 +40,11 @@ void AppDelegate::applicationDidFinishLaunching(NS::Notification* notification)
     
     
     MouseHandler* _mouseHandler;
-    
-    _mouseHandler = [[MouseHandler alloc] initWithFrame:windowRect device:(id<MTLDevice>)mDevice];
-    
-    mView = (MTK::View*)_mouseHandler;
+
+    _mouseHandler = [[MouseHandler alloc] initWithFrame:windowRect
+                                                 device:reinterpret_cast<id<MTLDevice>>(mDevice)];
+
+    mView = reinterpret_cast<MTK::View*>(_mouseHandler);
 
     mView->setColorPixelFormat(MTL::PixelFormat::PixelFormatBGRA8Unorm_sRGB);
     
@@ -69,7 +71,7 @@ void AppDelegate::applicationDidFinishLaunching(NS::Notification* notification)
     appNS->activateIgnoringOtherApps(true);
 }
 
-bool AppDelegate::applicationShouldTerminateAfterLastWindowClosed(NS::Application* sender)
+bool AppDelegate::applicationShouldTerminateAfterLastWindowClosed(NS::Application* /*sender*/)
 {
     stopAudio(&mAudioRenderer);
 
