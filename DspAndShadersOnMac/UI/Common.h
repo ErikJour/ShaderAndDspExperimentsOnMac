@@ -40,9 +40,7 @@ typedef struct {
 typedef enum :uint32_t {
 
     MAT_BOTTOM_LEFT  = 0,
-    MAT_BOTTOM_RIGHT = 1,
-    MAT_TOP_LEFT     = 2,
-    MAT_TOP_RIGHT    = 3,
+    BUTTON           = 1,
     MAT_COUNT
 } MaterialId;
 

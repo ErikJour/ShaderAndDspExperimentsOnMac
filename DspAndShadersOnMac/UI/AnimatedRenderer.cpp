@@ -126,9 +126,7 @@ void AnimatedRenderer::Draw(MTK::View *view) {
                -147);
 
 
-    
     uint32_t squareACount = vertexCount - squareAStart;
-   
 
     NS::AutoreleasePool* pool = NS::AutoreleasePool::alloc()->init();
 
@@ -145,8 +143,7 @@ void AnimatedRenderer::Draw(MTK::View *view) {
     color0->setClearColor(MTL::ClearColor::Make(0.0, 0.0, 0.0, 1.0));
     
     auto* renderCommandEncoder = commandBuffer->renderCommandEncoder(renderPassDescriptor);
-    
-   
+
     CGSize drawableSize = view->drawableSize();
     
     MTL::Viewport viewPort = { 0.0, 0.0,
@@ -156,7 +153,6 @@ void AnimatedRenderer::Draw(MTK::View *view) {
                             1.0 };
     
     renderCommandEncoder->setViewport(viewPort);
-    
     renderCommandEncoder->setRenderPipelineState(mPipelineState);
     renderCommandEncoder->setVertexBuffer(mVertexBuffers[mCurrentFrameIndex].get(), 0, 0);
     
@@ -168,7 +164,7 @@ void AnimatedRenderer::Draw(MTK::View *view) {
                                                 GLOBAL_HEIGHT };
     
     mUniforms.materialId = MAT_BOTTOM_LEFT;
-    
+
     renderCommandEncoder->setVertexBytes(&mUniforms,
                                          sizeof(Uniforms),
                                          11);

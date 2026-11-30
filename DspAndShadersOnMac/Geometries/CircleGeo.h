@@ -43,78 +43,37 @@ inline void drawCircle (game_vertex *vertices,
     }
     
     //3 -> Create the triangle loop fan with vertices
-
+    //EJ Note -> UVS are not correctly calculated here
     for (int i = 0; i < numPoints; i++) {
+        //Vertex 1
         vector_float2 one = points[static_cast<size_t>(i)];
-        game_vertex v1 = {{one.x,one.y, 0.0f, 1.0f },color,{0.0f, 0.0f} };
+        game_vertex v1 = {{one.x,
+                                    one.y,
+                                    0.0f,
+                                    1.0f },
+                                    color,
+                                    {0.0f, 0.0f} };
         vertices[(*vertexCount)++] = v1;
+
+        //Handle wrap around on vertex 2
         vector_float2 two = points[(static_cast<size_t>(i) + 1) % static_cast<size_t>(numPoints)];
-        game_vertex v2 = {{two.x,two.y, 0.0f, 1.0f },color,{0.0f, 1.0f} };
+        game_vertex v2 = {{two.x,
+                                    two.y,
+                                    0.0f,
+                                    1.0f },
+                                    color,
+                                    {0.0f, 1.0f} };
         vertices[(*vertexCount)++] = v2;
-        game_vertex v3 = {{centerPoint.x, centerPoint.y, 0.0f, 1.0f }, color, {1.0f, 1.0f} };
+
+        //Vertex 3 is the center of the circle
+        game_vertex v3 = {{centerPoint.x,
+                                    centerPoint.y,
+                                    0.0f,
+                                    1.0f },
+                                    color,
+                                    {1.0f, 1.0f} };
         vertices[(*vertexCount)++] = v3;
     }
-
-//    //Circle experiment:
-//    vector_float2 one = points[0];
-//    game_vertex v1 = {{one.x,
-//                                one.y,
-//                                0.0f,
-//                                1.0f },
-//                                color,
-//                                {0.0f, 0.0f} };
-//
-//    vertices[(*vertexCount)++] = v1;
-//
-//    vector_float2 two         = points[1];
-//
-//    game_vertex v2 = {{two.x,
-//                       two.y,
-//                                0.0f,
-//                                1.0f },
-//                                color,
-//                                {0.0f, 1.0f} };
-//    vertices[(*vertexCount)++] = v2;
-//
-//    game_vertex v3 = {{centerPoint.x,
-//                                centerPoint.y,
-//                                0.0f, 1.0f },
-//                                color,
-//                                {1.0f, 1.0f} };
-//
-//    vertices[(*vertexCount)++] = v3;
-//
-//    vector_float2 four = points[1];
-//
-//    game_vertex v4 = {{four.x,
-//                       four.y,
-//                       0.0f,
-//                       1.0f },
-//                      color,
-//                      {0.0f, 0.0f} };
-//
-//    vertices[(*vertexCount)++] = v4;
-//
-//    vector_float2 five         = points[2];
-//
-//    game_vertex v5 = {{five.x,
-//                       five.y,
-//                       0.0f,
-//                       1.0f },
-//                      color,
-//                      {0.0f, 1.0f} };
-//
-//    vertices[(*vertexCount)++] = v5;
-//
-//    game_vertex v6 = {{centerPoint.x,
-//                       centerPoint.y,
-//                       0.0f, 1.0f },
-//                      color,
-//                      {1.0f, 1.0f} };
-//
-//    vertices[(*vertexCount)++] = v6;
-        
-
 }
 
 #endif //HOMEMADELPG_CIRCLEGEO_H

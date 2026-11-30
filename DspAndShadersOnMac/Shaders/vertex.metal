@@ -17,6 +17,7 @@ vertex RasterizerData vertexMain(uint vertexID [[ vertex_id ]],
     switch (uniforms.materialId)
     {
         case MAT_BOTTOM_LEFT:
+        case BUTTON:
         default:
             out.position = float4(normalizedPositionX,
                                   normalizedPositionY,

@@ -22,6 +22,7 @@ add_executable(DspAndShaders MACOSX_BUNDLE
         UI/AnimatedView.cpp
         UI/MouseHandler.mm
         Audio/AudioRenderer.mm
+        Shaders/circleShader.h
 
 )
 
