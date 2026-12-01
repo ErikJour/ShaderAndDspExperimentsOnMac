@@ -46,6 +46,8 @@ void AppDelegate::applicationDidFinishLaunching(NS::Notification* notification)
 
     mView = reinterpret_cast<MTK::View*>(_mouseHandler);
 
+    mView->setSampleCount(4);
+
     mView->setColorPixelFormat(MTL::PixelFormat::PixelFormatBGRA8Unorm_sRGB);
     
     mView->setClearColor(MTL::ClearColor::Make( 0.0,

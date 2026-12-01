@@ -22,7 +22,7 @@ public:
     bool applicationShouldTerminateAfterLastWindowClosed(NS::Application* sender);
     
 private:
-    std::string      title{"Shaders and DSP"};
+    std::string      title{"Shader and DSP Laboratory"};
     NS::Window*      mWindow  = nullptr;
     MTK::View*       mView    = nullptr; 
     MTL::Device*     mDevice  = nullptr;

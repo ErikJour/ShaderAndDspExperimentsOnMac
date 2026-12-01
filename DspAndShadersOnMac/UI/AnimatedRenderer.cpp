@@ -6,6 +6,8 @@
 //
 #include "AnimatedRenderer.hpp"
 
+constexpr uint32_t materialCount = 2;
+
 AnimatedRenderer::AnimatedRenderer(MTL::Device* device, MyRenderer* audioRenderer) : mDevice{device->retain()},                         mAudioRenderer{audioRenderer}{
     
     mCommandQueue           = mDevice->newCommandQueue();
@@ -20,10 +22,21 @@ AnimatedRenderer::~AnimatedRenderer() {
     mDevice->release();
 }
 
+void AnimatedRenderer::SetUniforms()
+{
+    for (uint32_t m = 0; m < materialCount; m++) {
+        mUniforms.materialId = m;
+        //Uniforms are set at index 11
+        mRenderCommandEncoder->setVertexBytes(&mUniforms,
+                                             sizeof(Uniforms),
+                                             11);
+    }
+}
+
 void AnimatedRenderer::BuildShaders()
 {
     using NS::StringEncoding::UTF8StringEncoding;
-   
+
     NS::Error*  error   = nullptr;
     NS::String* libPath = NS::Bundle::mainBundle()->resourcePath()
                               ->stringByAppendingString(MTLSTR("/default.metallib"));
@@ -35,26 +48,36 @@ void AnimatedRenderer::BuildShaders()
         assert(false);
     }
 
- 
+
     MTL::Function* vertexFunction   = lib->newFunction( NS::String::string("vertexMain", UTF8StringEncoding));
-    
+
     MTL::Function* fragmentFunction = lib->newFunction( NS::String::string("fragmentMain", UTF8StringEncoding));
-   
+
     MTL::RenderPipelineDescriptor* renderPipelineDescriptor = MTL::RenderPipelineDescriptor::alloc()->init();
 
     renderPipelineDescriptor->setVertexFunction( vertexFunction );
- 
+
     renderPipelineDescriptor->setFragmentFunction( fragmentFunction );
-  
+
     renderPipelineDescriptor->colorAttachments()->object(0)->setPixelFormat( MTL::PixelFormat::PixelFormatBGRA8Unorm_sRGB );
 
- 
+    MTL::RenderPipelineColorAttachmentDescriptor* colorAttachment = renderPipelineDescriptor->colorAttachments()->object(0);
+    colorAttachment->setPixelFormat(MTL::PixelFormat::PixelFormatBGRA8Unorm_sRGB);
+    colorAttachment->setBlendingEnabled(true);
+    colorAttachment->setRgbBlendOperation(MTL::BlendOperationAdd);
+    colorAttachment->setAlphaBlendOperation(MTL::BlendOperationAdd);
+    colorAttachment->setSourceRGBBlendFactor(MTL::BlendFactorSourceAlpha);
+    colorAttachment->setSourceAlphaBlendFactor(MTL::BlendFactorSourceAlpha);
+    colorAttachment->setDestinationRGBBlendFactor(MTL::BlendFactorOneMinusSourceAlpha);
+    colorAttachment->setDestinationAlphaBlendFactor(MTL::BlendFactorOneMinusSourceAlpha);
+
+
     mPipelineState = mDevice->newRenderPipelineState( renderPipelineDescriptor, &error );
     if ( !mPipelineState ){
         std::cout << error->localizedDescription()->utf8String()<< "\n";
         assert( false );
        }
-  
+
     vertexFunction->release();
     fragmentFunction->release();
     renderPipelineDescriptor->release();
@@ -94,22 +117,14 @@ void AnimatedRenderer::BuildBuffers()
 
 }
 
-void AnimatedRenderer::Draw(MTK::View *view) {
-    
-    //Read about this in the Metal book
-    dispatch_semaphore_wait(mFrameBoundarySemaphore, DISPATCH_TIME_FOREVER);
+void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
 
-    //Current frame in the triple buffering I am guessing
-    uint32_t frameIndex   = mCurrentFrameIndex;
-
+    float sideLength      = 150;
     uint32_t vertexCount  = 0;
-
-    game_vertex *vertices = mGameRenderCommands.vertexBuffer[frameIndex]->vertices;
-
     uint32_t squareAStart = vertexCount;
-    
-    float sideLength = 150;
-    
+
+    mUniforms.materialId = MAT_BOTTOM_LEFT;
+
     drawSquare(vertices,
                &vertexCount,
                sideLength,
@@ -117,16 +132,59 @@ void AnimatedRenderer::Draw(MTK::View *view) {
                0,
                0);
 
+    uint32_t squareACount = vertexCount - squareAStart;
+
+    mRenderCommandEncoder->setVertexBytes(&mUniforms,
+                                          sizeof(Uniforms),
+                                          11);
+
+    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
+                                            sizeof(Uniforms),
+                                            11);
+
+    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
+                                          squareAStart,
+                                          squareACount);
+
+
+    uint32_t circleStart = vertexCount;//6
+
+
+    mUniforms.materialId = BUTTON;
 
     drawCircle(vertices,
                &vertexCount,
                sideLength,
                blue,
-               -300,
-               -147);
+               0,
+               0);
+
+    uint32_t circleCount = vertexCount - circleStart;
+
+    mRenderCommandEncoder->setVertexBytes(&mUniforms,
+                                          sizeof(Uniforms),
+                                          11);
+
+    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
+                                            sizeof(Uniforms),
+                                            11);
+
+    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
+                                          circleStart,
+                                          circleCount);
 
 
-    uint32_t squareACount = vertexCount - squareAStart;
+}
+
+
+void AnimatedRenderer::Draw(MTK::View *view) {
+    
+    //Read about this in the Metal book
+    dispatch_semaphore_wait(mFrameBoundarySemaphore, DISPATCH_TIME_FOREVER);
+    //Current frame in the triple buffering I am guessing
+    uint32_t frameIndex   = mCurrentFrameIndex;
+
+    game_vertex *vertices = mGameRenderCommands.vertexBuffer[frameIndex]->vertices;
 
     NS::AutoreleasePool* pool = NS::AutoreleasePool::alloc()->init();
 
@@ -135,14 +193,14 @@ void AnimatedRenderer::Draw(MTK::View *view) {
     
     //get the current render pass descriptor that will be populated with different render targets and their information
     auto* renderPassDescriptor = view->currentRenderPassDescriptor();
-    
+
     MTL::RenderPassColorAttachmentDescriptor* color0 =
         renderPassDescriptor->colorAttachments()->object(0);
 
     color0->setLoadAction(MTL::LoadActionClear);
     color0->setClearColor(MTL::ClearColor::Make(0.0, 0.0, 0.0, 1.0));
-    
-    auto* renderCommandEncoder = commandBuffer->renderCommandEncoder(renderPassDescriptor);
+
+    mRenderCommandEncoder = commandBuffer->renderCommandEncoder(renderPassDescriptor);
 
     CGSize drawableSize = view->drawableSize();
     
@@ -151,10 +209,10 @@ void AnimatedRenderer::Draw(MTK::View *view) {
                             drawableSize.height,
                             0.0,
                             1.0 };
-    
-    renderCommandEncoder->setViewport(viewPort);
-    renderCommandEncoder->setRenderPipelineState(mPipelineState);
-    renderCommandEncoder->setVertexBuffer(mVertexBuffers[mCurrentFrameIndex].get(), 0, 0);
+
+    mRenderCommandEncoder->setViewport(viewPort);
+    mRenderCommandEncoder->setRenderPipelineState(mPipelineState);
+    mRenderCommandEncoder->setVertexBuffer(mVertexBuffers[mCurrentFrameIndex].get(), 0, 0);
     
     // PASS UNIFORMS TO FRAGMENT SHADER AT INDEX 11
     mAudioData           = mAudioRenderer->data.outputData;
@@ -162,24 +220,13 @@ void AnimatedRenderer::Draw(MTK::View *view) {
         
     mUniforms.viewportSize = vector_float2 { GLOBAL_WIDTH,
                                              GLOBAL_HEIGHT };
-    
-    mUniforms.materialId = MAT_BOTTOM_LEFT;
 
-    renderCommandEncoder->setVertexBytes(&mUniforms,
-                                         sizeof(Uniforms),
-                                         11);
-    
-    renderCommandEncoder->setFragmentBytes(&mUniforms,
-                                           sizeof(Uniforms),
-                                           11);
-    
-    renderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
-                                         squareAStart,
-                                         squareACount);
+    SetUniforms();
 
-    
-    renderCommandEncoder->endEncoding();
-    
+    RenderMeshes(vertices);
+
+    mRenderCommandEncoder->endEncoding();
+    mRenderCommandEncoder = nullptr;
     commandBuffer->presentDrawable(view->currentDrawable());
         
     uint32_t nextIndex = mCurrentFrameIndex + 1;

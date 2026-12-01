@@ -26,6 +26,8 @@ public:
     explicit AnimatedRenderer(MTL::Device* device, MyRenderer* audioRenderer);
     ~AnimatedRenderer();
 
+    void SetUniforms();
+    void RenderMeshes(game_vertex *vertices);
     void Draw(MTK::View* view);
     void BuildShaders();
     void BuildBuffers();
@@ -41,6 +43,7 @@ private:
     std::array<NS::SharedPtr<MTL::Buffer>,
                             kMaxFramesInFlight>  mVertexBuffers;
     MTL::CommandQueue*                           mCommandQueue;
+    MTL::RenderCommandEncoder*                   mRenderCommandEncoder = nullptr;
     MTL::RenderPipelineState*                    mPipelineState{};
     GameRenderCommands                           mGameRenderCommands{};
     Uniforms                                     mUniforms{};
@@ -49,6 +52,7 @@ private:
     dispatch_semaphore_t                         mFrameBoundarySemaphore;
     uint32_t                                     mCurrentFrameIndex;
     float                                        mAudioData{};
+
 };
 
 

@@ -37,7 +37,7 @@ static UInt32 clickCount = 0;
                             static_cast<float>(clickedY));
 }
 
-- (void)mouseMoved:(NSEvent*)event   { std::cout << event.locationInWindow.x << std::endl; }
-- (void)scrollWheel:(NSEvent *)event { std::cout << event.scrollingDeltaY << std::endl; }
+- (void)mouseMoved:(NSEvent*)event   {  }
+- (void)scrollWheel:(NSEvent *)event {  }
 
 @end
