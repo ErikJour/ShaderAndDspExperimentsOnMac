@@ -23,6 +23,7 @@ add_executable(DspAndShaders MACOSX_BUNDLE
         UI/MouseHandler.mm
         Audio/AudioRenderer.mm
         Shaders/circleShader.h
+        Geometries/RectangleGeo.h
 
 )
 

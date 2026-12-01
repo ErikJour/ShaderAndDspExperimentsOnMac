@@ -14,6 +14,7 @@
 #include "../Audio/AudioRenderer.h"
 #include "../Geometries/SquareGeo.h"
 #include "../Geometries/CircleGeo.h"
+#include "../Geometries/RectangleGeo.h"
 
 static constexpr size_t kMaxFramesInFlight = 3;
 inline constexpr vector_float4 blue    = { 0.0f, 0.0f, 1.0f, 1.0f };

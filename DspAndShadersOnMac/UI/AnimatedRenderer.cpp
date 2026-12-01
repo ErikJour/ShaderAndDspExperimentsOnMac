@@ -119,17 +119,19 @@ void AnimatedRenderer::BuildBuffers()
 
 void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
 
-    float sideLength      = 150;
+    float rectWidth      = 66.f;
+    float rectHeight     = GLOBAL_HEIGHT;
     uint32_t vertexCount  = 0;
     uint32_t squareAStart = vertexCount;
 
     mUniforms.materialId = MAT_BOTTOM_LEFT;
 
-    drawSquare(vertices,
+    drawRect(vertices,
                &vertexCount,
-               sideLength,
+             rectWidth,
+             rectHeight,
                blue,
-               0,
+               -GLOBAL_WIDTH * 0.5f,
                0);
 
     uint32_t squareACount = vertexCount - squareAStart;
@@ -151,13 +153,13 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
 
 
     mUniforms.materialId = BUTTON;
-
+    float buttonSize      = 133.f;
     drawCircle(vertices,
                &vertexCount,
-               sideLength,
+               buttonSize,
                blue,
-               0,
-               0);
+               -GLOBAL_WIDTH * 0.5f + buttonSize * 0.25f,
+               -GLOBAL_HEIGHT * 0.5f + buttonSize * 0.25f);
 
     uint32_t circleCount = vertexCount - circleStart;
 
