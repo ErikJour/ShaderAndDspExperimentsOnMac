@@ -160,8 +160,8 @@ void AnimatedRenderer::Draw(MTK::View *view) {
     mAudioData           = mAudioRenderer->data.outputData;
     mUniforms.audioData += mAudioData * 0.05f;
         
-    mUniforms.viewportSize = vector_float2 {   GLOBAL_WIDTH,
-                                                GLOBAL_HEIGHT };
+    mUniforms.viewportSize = vector_float2 { GLOBAL_WIDTH,
+                                             GLOBAL_HEIGHT };
     
     mUniforms.materialId = MAT_BOTTOM_LEFT;
 
