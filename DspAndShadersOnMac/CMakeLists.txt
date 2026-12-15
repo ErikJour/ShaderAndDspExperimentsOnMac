@@ -52,18 +52,13 @@ target_compile_options(DspAndShaders PRIVATE
 
 target_link_libraries(DspAndShaders
         PRIVATE
-        "-framework AppKit"
-        "-framework Metal"
-        "-framework MetalKit"
-        "-framework QuartzCore"
-        "-framework AVFoundation"
-        "-framework CoreVideo"
-        "-framework CoreMedia"
-        "-framework AudioToolbox"
-        "-framework Accelerate"
-        "-framework CoreAudio"
-        "-framework Foundation"
-        "-framework CoreFoundation"
+        "-framework AppKit"         #Window and input events
+        "-framework Metal"          #Talking to the gpu
+        "-framework CoreAudio"      #Audio layer
+        "-framework Foundation"     #Provides memory management
+        #EJ Note -> Drop these two frameworks
+        "-framework MetalKit"       #Drop this one
+        "-framework AudioToolbox"   #Drop this one
 )
 
 target_include_directories(DspAndShaders SYSTEM PRIVATE

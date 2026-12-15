@@ -22,7 +22,8 @@ inline void renderVoice(MyRenderer *renderer, AudioBufferList *ioData, UInt32 in
     float silence = 0.0f;
     
     float average = 0.0f;
-
+    
+    if (inNumberFrames == 0) return;
     
         for (UInt32 frame = 0; frame < inNumberFrames; ++frame) {
             
