@@ -6,3 +6,7 @@ This project demonstrates setting up audio and graphics rendering engines on mac
   <img src="images/Day08.png" alt="Four notes on four squares" width="300">
 </p>
 
+<p align="center">
+  <img src="images/Day11.png" alt="Graph axes in a textured frame with a gradient circle in the lower left corner" width="600">
+</p>
+

@@ -429,6 +429,3 @@ void AnimatedRenderer::setBottomLeftClicked(bool clicked)
     mAudioRenderer->onOff               = true;
     mAudioRenderer->osc.setFrequency(349.23);
 }
-
-
-
