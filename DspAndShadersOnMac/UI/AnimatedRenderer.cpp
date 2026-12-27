@@ -118,7 +118,7 @@ void AnimatedRenderer::BuildBuffers()
 }
 
 void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
-    constexpr float rectWidth      = 33.f;
+    constexpr float rectWidth      = 20.f;
     constexpr float rectHeight     = GLOBAL_HEIGHT;
     //==============================================
     //Left rectangle
@@ -183,7 +183,7 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
     //Top Bar
     //==============================================
     const uint32_t topBarStart   = vertexCount;
-    constexpr float topBarHeight = 15.f;
+    constexpr float topBarHeight = 10.f;
     constexpr float topBarWidth = GLOBAL_WIDTH - (topBarHeight * 4.0f);
 
     mUniforms.materialId = MAT_BOTTOM_LEFT;
@@ -215,7 +215,7 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
     //Bottom Bar
     //==============================================
     const uint32_t bottomBarStart   = vertexCount;
-    constexpr float bottomBarHeight = 15.f;
+    constexpr float bottomBarHeight = 10.f;
     constexpr float bottomBarWidth  = GLOBAL_WIDTH - (bottomBarHeight * 4.0f);
 
     mUniforms.materialId = MAT_BOTTOM_LEFT;
@@ -301,6 +301,39 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
     mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
                                           xAxisStart,
                                           xAxisCount);
+
+    //==================================
+    //Y Axis
+    //==================================
+    const uint32_t yAxisStart   = vertexCount;
+    constexpr float yAxisHeight = 350.0f;
+    constexpr float heightDiff  = GLOBAL_HEIGHT - yAxisHeight;
+    constexpr float yAxisWidth  = 2.f;
+
+    mUniforms.materialId = MAT_BOTTOM_LEFT;
+
+    drawRect(vertices,
+               &vertexCount,
+                yAxisWidth,
+                yAxisHeight,
+               blue,
+               0.f,
+               (-GLOBAL_HEIGHT * 0.5f) + heightDiff);
+
+
+    const uint32_t yAxisCount = vertexCount - xAxisStart;
+
+    mRenderCommandEncoder->setVertexBytes(&mUniforms,
+                                          sizeof(Uniforms),
+                                          11);
+
+    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
+                                            sizeof(Uniforms),
+                                            11);
+
+    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
+                                          yAxisStart,
+                                          yAxisCount);
 
 }
 
