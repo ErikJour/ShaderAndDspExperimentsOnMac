@@ -118,25 +118,25 @@ void AnimatedRenderer::BuildBuffers()
 }
 
 void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
-    constexpr float rectWidth      = 20.f;
-    constexpr float rectHeight     = GLOBAL_HEIGHT;
     //==============================================
-    //Left rectangle
+    //Left bar
     //==============================================
-    uint32_t vertexCount  = 0;
-    const uint32_t squareAStart = vertexCount;
+    constexpr float columnWidth  = 20.f;
+    constexpr float columnHeight = GLOBAL_HEIGHT;
+    uint32_t vertexCount         = 0;
+    const uint32_t leftBarStart  = vertexCount;
+    mUniforms.materialId         = MAT_BOTTOM_LEFT;
 
-    mUniforms.materialId = MAT_BOTTOM_LEFT;
 
     drawRect(vertices,
                &vertexCount,
-               rectWidth,
-               rectHeight,
+               columnWidth,
+               columnHeight,
                blue,
                -GLOBAL_WIDTH * 0.5f,
-               0);
+               -GLOBAL_HEIGHT * 0.5f);
 
-    uint32_t squareACount = vertexCount - squareAStart;
+    const uint32_t squareACount = vertexCount - leftBarStart;
 
     mRenderCommandEncoder->setVertexBytes(&mUniforms,
                                           sizeof(Uniforms),
@@ -147,10 +147,10 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
                                             11);
 
     mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
-                                          squareAStart,
+                                          leftBarStart,
                                           squareACount);
     //==============================================
-    //Right Side
+    //Right bar
     //==============================================
     const uint32_t squareBStart = vertexCount;
 
@@ -158,11 +158,11 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
 
     drawRect(vertices,
                &vertexCount,
-                rectWidth,
-                rectHeight,
+                columnWidth,
+                columnHeight,
                blue,
-               (GLOBAL_WIDTH * 0.5f) - rectWidth,
-               0);
+               (GLOBAL_WIDTH * 0.5f) - columnWidth,
+               -GLOBAL_HEIGHT * 0.5f);
 
 
     const uint32_t squareBCount = vertexCount - squareBStart;
@@ -183,8 +183,8 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
     //Top Bar
     //==============================================
     const uint32_t topBarStart   = vertexCount;
-    constexpr float topBarHeight = 10.f;
-    constexpr float topBarWidth = GLOBAL_WIDTH - (topBarHeight * 4.0f);
+    constexpr float topBarHeight = 20.f;
+    constexpr float topBarWidth  = GLOBAL_WIDTH - (topBarHeight * 2.0f);
 
     mUniforms.materialId = MAT_BOTTOM_LEFT;
 
@@ -193,7 +193,7 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
                 topBarWidth,
                 topBarHeight,
                blue,
-               (-GLOBAL_WIDTH * 0.5f) + topBarHeight * 2.0f,
+               (-GLOBAL_WIDTH * 0.5f) + topBarHeight,
                GLOBAL_HEIGHT * 0.5f - topBarHeight);
 
 
@@ -215,8 +215,8 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
     //Bottom Bar
     //==============================================
     const uint32_t bottomBarStart   = vertexCount;
-    constexpr float bottomBarHeight = 10.f;
-    constexpr float bottomBarWidth  = GLOBAL_WIDTH - (bottomBarHeight * 4.0f);
+    constexpr float bottomBarHeight = 20.f;
+    constexpr float bottomBarWidth  = GLOBAL_WIDTH - (bottomBarHeight * 2.0f);
 
     mUniforms.materialId = MAT_BOTTOM_LEFT;
 
@@ -225,8 +225,8 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
                 bottomBarWidth,
                 bottomBarHeight,
                blue,
-               (-GLOBAL_WIDTH * 0.5f) + topBarHeight * 2.0f,
-               (-GLOBAL_HEIGHT * 0.5f) + topBarHeight);
+               (-GLOBAL_WIDTH * 0.5f) + topBarHeight,
+               (-GLOBAL_HEIGHT * 0.5f));
 
 
     const uint32_t bottomBarCount = vertexCount - bottomBarStart;
@@ -254,8 +254,8 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
                &vertexCount,
                buttonSize,
                blue,
-               -GLOBAL_WIDTH * 0.5f + buttonSize * 0.25f,
-               -GLOBAL_HEIGHT * 0.5f + buttonSize * 0.25f);
+               -GLOBAL_WIDTH * 0.5f + buttonSize * 0.33f,
+               -GLOBAL_HEIGHT * 0.5f + buttonSize * 0.33f);
 
     uint32_t circleCount = vertexCount - circleStart;
 
@@ -274,8 +274,9 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
     //X Axis
     //==================================
     const uint32_t xAxisStart   = vertexCount;
-    constexpr float xAxisHeight = 1.0f;
-    constexpr float xAxisWidth  = GLOBAL_WIDTH - 300.0f;
+    constexpr float xAxisHeight = 2.0f;
+    constexpr float xAxisWidth  = 333.f;
+    constexpr float widthDiff  = GLOBAL_WIDTH - xAxisWidth;
 
     mUniforms.materialId = MAT_BOTTOM_LEFT;
 
@@ -284,7 +285,7 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
                 xAxisWidth,
                 xAxisHeight,
                blue,
-               (-GLOBAL_WIDTH * 0.5f) + 150.f,
+               (-GLOBAL_WIDTH * 0.5f) + widthDiff * 0.5f,
                0.f);
 
 
@@ -306,7 +307,7 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
     //Y Axis
     //==================================
     const uint32_t yAxisStart   = vertexCount;
-    constexpr float yAxisHeight = 350.0f;
+    constexpr float yAxisHeight = 333.0f;
     constexpr float heightDiff  = GLOBAL_HEIGHT - yAxisHeight;
     constexpr float yAxisWidth  = 2.f;
 
@@ -318,7 +319,7 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
                 yAxisHeight,
                blue,
                0.f,
-               (-GLOBAL_HEIGHT * 0.5f) + heightDiff);
+               (-GLOBAL_HEIGHT * 0.5f) + heightDiff * 0.5f);
 
 
     const uint32_t yAxisCount = vertexCount - xAxisStart;

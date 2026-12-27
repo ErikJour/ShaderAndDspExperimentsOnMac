@@ -15,14 +15,14 @@ inline void drawRect (game_vertex *vertices,
                         float offsetX,
                         float offsetY)
 {
-    float centerX     = GLOBAL_WIDTH  * scale + offsetX; //350
-    float centerY     = GLOBAL_HEIGHT * scale + offsetY; //197
+    // float centerX     = GLOBAL_WIDTH  * scale + offsetX; //350
+    // float centerY     = GLOBAL_HEIGHT * scale + offsetY; //197
 
     //Calculate the four indices
-    float minX        = centerX;
-    float maxX        = centerX + width;
-    float minY        = centerY - height;
-    float maxY        = centerY + height;
+    float minX = GLOBAL_WIDTH  * scale + offsetX;
+    float maxX = minX + width;
+    float minY = GLOBAL_HEIGHT * scale + offsetY;
+    float maxY = minY + height;
 
     //Create two triangles that form a square
     game_vertex v1 = {{minX, minY, 0.0f, 1.0f }, color, {0.0f, 0.0f} };
