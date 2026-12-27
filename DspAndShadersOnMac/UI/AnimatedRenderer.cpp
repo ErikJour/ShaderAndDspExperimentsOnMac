@@ -118,7 +118,7 @@ void AnimatedRenderer::BuildBuffers()
 }
 
 void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
-    constexpr float rectWidth      = 66.f;
+    constexpr float rectWidth      = 33.f;
     constexpr float rectHeight     = GLOBAL_HEIGHT;
     //==============================================
     //Left rectangle
@@ -150,33 +150,6 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
                                           squareAStart,
                                           squareACount);
     //==============================================
-    //Button Circle
-    //==============================================
-    const uint32_t circleStart = vertexCount;//6
-
-    mUniforms.materialId = BUTTON;
-    float buttonSize      = 133.f;
-    drawCircle(vertices,
-               &vertexCount,
-               buttonSize,
-               blue,
-               -GLOBAL_WIDTH * 0.5f + buttonSize * 0.25f,
-               -GLOBAL_HEIGHT * 0.5f + buttonSize * 0.25f);
-
-    uint32_t circleCount = vertexCount - circleStart;
-
-    mRenderCommandEncoder->setVertexBytes(&mUniforms,
-                                          sizeof(Uniforms),
-                                          11);
-
-    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
-                                            sizeof(Uniforms),
-                                            11);
-
-    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
-                                          circleStart,
-                                          circleCount);
-    //==============================================
     //Right Side
     //==============================================
     const uint32_t squareBStart = vertexCount;
@@ -205,6 +178,98 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
     mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
                                           squareBStart,
                                           squareBCount);
+
+    //==============================================
+    //Top Bar
+    //==============================================
+    const uint32_t topBarStart   = vertexCount;
+    constexpr float topBarHeight = 15.f;
+    constexpr float topBarWidth = GLOBAL_WIDTH - (topBarHeight * 4.0f);
+
+    mUniforms.materialId = MAT_BOTTOM_LEFT;
+
+    drawRect(vertices,
+               &vertexCount,
+                topBarWidth,
+                topBarHeight,
+               blue,
+               (-GLOBAL_WIDTH * 0.5f) + topBarHeight * 2.0f,
+               GLOBAL_HEIGHT * 0.5f - topBarHeight);
+
+
+    const uint32_t topBarCount = vertexCount - topBarStart;
+
+    mRenderCommandEncoder->setVertexBytes(&mUniforms,
+                                          sizeof(Uniforms),
+                                          11);
+
+    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
+                                            sizeof(Uniforms),
+                                            11);
+
+    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
+                                          topBarStart,
+                                          topBarCount);
+
+    //==============================================
+    //Bottom Bar
+    //==============================================
+    const uint32_t bottomBarStart   = vertexCount;
+    constexpr float bottomBarHeight = 15.f;
+    constexpr float bottomBarWidth  = GLOBAL_WIDTH - (bottomBarHeight * 4.0f);
+
+    mUniforms.materialId = MAT_BOTTOM_LEFT;
+
+    drawRect(vertices,
+               &vertexCount,
+                bottomBarWidth,
+                bottomBarHeight,
+               blue,
+               (-GLOBAL_WIDTH * 0.5f) + topBarHeight * 2.0f,
+               (-GLOBAL_HEIGHT * 0.5f) + topBarHeight);
+
+
+    const uint32_t bottomBarCount = vertexCount - bottomBarStart;
+
+    mRenderCommandEncoder->setVertexBytes(&mUniforms,
+                                          sizeof(Uniforms),
+                                          11);
+
+    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
+                                            sizeof(Uniforms),
+                                            11);
+
+    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
+                                          bottomBarStart,
+                                          bottomBarCount);
+
+    //==============================================
+    //Button Circle
+    //==============================================
+    const uint32_t circleStart = vertexCount;//6
+
+    mUniforms.materialId = BUTTON;
+    float buttonSize      = 133.f;
+    drawCircle(vertices,
+               &vertexCount,
+               buttonSize,
+               blue,
+               -GLOBAL_WIDTH * 0.5f + buttonSize * 0.25f,
+               -GLOBAL_HEIGHT * 0.5f + buttonSize * 0.25f);
+
+    uint32_t circleCount = vertexCount - circleStart;
+
+    mRenderCommandEncoder->setVertexBytes(&mUniforms,
+                                          sizeof(Uniforms),
+                                          11);
+
+    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
+                                            sizeof(Uniforms),
+                                            11);
+
+    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
+                                          circleStart,
+                                          circleCount);
 
 }
 
