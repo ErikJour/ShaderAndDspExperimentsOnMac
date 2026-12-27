@@ -270,6 +270,37 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
     mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
                                           circleStart,
                                           circleCount);
+    //==================================
+    //X Axis
+    //==================================
+    const uint32_t xAxisStart   = vertexCount;
+    constexpr float xAxisHeight = 1.0f;
+    constexpr float xAxisWidth  = GLOBAL_WIDTH - 300.0f;
+
+    mUniforms.materialId = MAT_BOTTOM_LEFT;
+
+    drawRect(vertices,
+               &vertexCount,
+                xAxisWidth,
+                xAxisHeight,
+               blue,
+               (-GLOBAL_WIDTH * 0.5f) + 150.f,
+               0.f);
+
+
+    const uint32_t xAxisCount = vertexCount - xAxisStart;
+
+    mRenderCommandEncoder->setVertexBytes(&mUniforms,
+                                          sizeof(Uniforms),
+                                          11);
+
+    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
+                                            sizeof(Uniforms),
+                                            11);
+
+    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
+                                          xAxisStart,
+                                          xAxisCount);
 
 }
 
