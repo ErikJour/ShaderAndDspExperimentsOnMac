@@ -2,7 +2,7 @@
 // Created by Erik Jourgensen on 11/30/26.
 //
 
-
+#include <simd/packed.h>
 //===============================================================================================
 inline float4 fragmentCircle(RasterizerData in,
                             constant Uniforms &uniforms)
@@ -15,7 +15,7 @@ float3 color        = float3(vUv.x,
 
 color               = float3(color);
 
-return float4(color, 1.0);
+return simd::packed::float4(color, 1.0);
 }
 
 

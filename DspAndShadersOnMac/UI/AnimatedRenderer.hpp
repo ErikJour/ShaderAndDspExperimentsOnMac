@@ -29,7 +29,7 @@ public:
 
     void SetUniforms();
     void RenderMeshes(game_vertex *vertices);
-    void Draw(MTK::View* view);
+    void Draw(const MTK::View* view);
     void BuildShaders();
     void BuildBuffers();
     void MouseDown(float x, float y);

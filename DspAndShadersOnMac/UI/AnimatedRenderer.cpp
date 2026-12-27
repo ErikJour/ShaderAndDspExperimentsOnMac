@@ -118,18 +118,20 @@ void AnimatedRenderer::BuildBuffers()
 }
 
 void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
-
-    float rectWidth      = 66.f;
-    float rectHeight     = GLOBAL_HEIGHT;
+    constexpr float rectWidth      = 66.f;
+    constexpr float rectHeight     = GLOBAL_HEIGHT;
+    //==============================================
+    //Left rectangle
+    //==============================================
     uint32_t vertexCount  = 0;
-    uint32_t squareAStart = vertexCount;
+    const uint32_t squareAStart = vertexCount;
 
     mUniforms.materialId = MAT_BOTTOM_LEFT;
 
     drawRect(vertices,
                &vertexCount,
-             rectWidth,
-             rectHeight,
+               rectWidth,
+               rectHeight,
                blue,
                -GLOBAL_WIDTH * 0.5f,
                0);
@@ -147,10 +149,10 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
     mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
                                           squareAStart,
                                           squareACount);
-
-
-    uint32_t circleStart = vertexCount;//6
-
+    //==============================================
+    //Button Circle
+    //==============================================
+    const uint32_t circleStart = vertexCount;//6
 
     mUniforms.materialId = BUTTON;
     float buttonSize      = 133.f;
@@ -174,12 +176,40 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
     mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
                                           circleStart,
                                           circleCount);
+    //==============================================
+    //Right Side
+    //==============================================
+    const uint32_t squareBStart = vertexCount;
 
+    mUniforms.materialId = MAT_BOTTOM_LEFT;
+
+    drawRect(vertices,
+               &vertexCount,
+                rectWidth,
+                rectHeight,
+               blue,
+               (GLOBAL_WIDTH * 0.5f) - rectWidth,
+               0);
+
+
+    const uint32_t squareBCount = vertexCount - squareBStart;
+
+    mRenderCommandEncoder->setVertexBytes(&mUniforms,
+                                          sizeof(Uniforms),
+                                          11);
+
+    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
+                                            sizeof(Uniforms),
+                                            11);
+
+    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
+                                          squareBStart,
+                                          squareBCount);
 
 }
 
 
-void AnimatedRenderer::Draw(MTK::View *view) {
+void AnimatedRenderer::Draw(const MTK::View *view) {
     
     //Read about this in the Metal book
     dispatch_semaphore_wait(mFrameBoundarySemaphore, DISPATCH_TIME_FOREVER);
