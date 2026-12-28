@@ -24,6 +24,12 @@ add_executable(DspAndShaders MACOSX_BUNDLE
         Audio/AudioRenderer.mm
         Shaders/circleShader.h
         Geometries/RectangleGeo.h
+        Components/AnimatedGraph.cpp
+        Components/AnimatedGraph.h
+        Components/AnimatedButton.cpp
+        Components/AnimatedButton.h
+        Components/AnimatedBorder.cpp
+        Components/AnimatedBorder.h
 
 )
 

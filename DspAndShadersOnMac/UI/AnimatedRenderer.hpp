@@ -35,6 +35,10 @@ public:
     void MouseDown(float x, float y);
     void MouseUp(float x, float y);
     void setBottomLeftClicked(bool clicked);
+    void BuildBorder(game_vertex *vertices, uint32_t& vCount);
+    void BuildButton(game_vertex *vertices, uint32_t& vCount);
+    void BuildGraph(game_vertex *vertices, uint32_t& vCount);
+
 //    void setBottomRightClicked(bool clicked);
 //    void setTopLeftClicked(bool clicked);
 //    void setTopRightClicked(bool clicked);
