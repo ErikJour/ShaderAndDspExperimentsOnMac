@@ -11,6 +11,7 @@
 constexpr double PI = std::numbers::pi;
 
 #include "../UI/Common.h"
+constexpr float scaleB = 0.5f;
 constexpr float circleScale = 0.15f;
 
 inline vector_float2 getUv(vector_float2 vec,
@@ -33,8 +34,8 @@ inline void drawCircle (game_vertex *vertices,
 {
     //1 -> Get center of our circle============================================
     //Offset allows us to actually move the circle around
-    float centerX     = GLOBAL_WIDTH  * scale + xOffset;
-    float centerY     = GLOBAL_HEIGHT * scale + yOffset;
+    float centerX     = GLOBAL_WIDTH  * scaleB + xOffset;
+    float centerY     = GLOBAL_HEIGHT * scaleB + yOffset;
     vector_float2 centerPoint = { centerX,
                                   centerY };
     vector_float2 centerUv = { 0.5f,

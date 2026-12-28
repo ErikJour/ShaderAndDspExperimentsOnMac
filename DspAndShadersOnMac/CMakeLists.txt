@@ -30,6 +30,9 @@ add_executable(DspAndShaders MACOSX_BUNDLE
         Components/AnimatedButton.h
         Components/AnimatedBorder.cpp
         Components/AnimatedBorder.h
+        DataStructures/AnimatedRcu.cpp
+        DataStructures/AnimatedRcu.h
+        Shaders/gridShader.h
 
 )
 
@@ -102,6 +105,12 @@ add_custom_command(
         DEPENDS
         ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/vertex.metal
         ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/fragment.metal
+        ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/sharedShader.h
+        ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/squareShader.h
+        ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/circleShader.h
+        ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/gridShader.h
+        ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/Helpers/PerlinNoise.h
+        ${CMAKE_CURRENT_SOURCE_DIR}/UI/Common.h
 
         COMMENT "Compiling Metal shaders"
 )

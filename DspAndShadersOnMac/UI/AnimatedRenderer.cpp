@@ -15,6 +15,9 @@ AnimatedRenderer::AnimatedRenderer(MTL::Device* device, MyRenderer* audioRendere
     mCurrentFrameIndex      = 0;
     BuildShaders();
     BuildBuffers();
+    mBorder.init(mUniforms);
+    mButton.init(mUniforms);
+    mGraph.init(mUniforms);
 }
 
 AnimatedRenderer::~AnimatedRenderer() {
@@ -86,9 +89,9 @@ void AnimatedRenderer::BuildShaders()
 
 void AnimatedRenderer::BuildBuffers()
 {
- 
-    auto page = static_cast<unsigned long>(getpagesize());
-    auto raw  = static_cast<NS::UInteger>(GLOBAL_WIDTH * GLOBAL_HEIGHT * sizeof(game_vertex));
+
+    const auto page = static_cast<unsigned long>(getpagesize());
+    const auto raw  = static_cast<NS::UInteger>(GLOBAL_WIDTH * GLOBAL_HEIGHT * sizeof(game_vertex));
     NS::UInteger vertexBufferSize = (raw + page - 1) & ~(page - 1);
 
  
@@ -119,9 +122,11 @@ void AnimatedRenderer::BuildBuffers()
 
 void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
     uint32_t vertexCount         = 0;
-    BuildBorder(vertices, vertexCount);
-    BuildButton(vertices, vertexCount);
-    BuildGraph(vertices, vertexCount);
+    mBorder.BuildBorder(vertices, vertexCount);
+    mGraph.BuildBackgroundLines(vertices, vertexCount);
+    mGraph.BuildXYAxes(vertices, vertexCount);
+    mButton.BuildButton(vertices, vertexCount);
+
 }
 
 
@@ -148,7 +153,13 @@ void AnimatedRenderer::Draw(const MTK::View *view) {
     color0->setLoadAction(MTL::LoadActionClear);
     color0->setClearColor(MTL::ClearColor::Make(0.0, 0.0, 0.0, 1.0));
 
-    mRenderCommandEncoder = commandBuffer->renderCommandEncoder(renderPassDescriptor);
+    mRenderCommandEncoder         = commandBuffer->renderCommandEncoder(renderPassDescriptor);
+    if (mRenderCommandEncoder) {
+        mBorder.mRenderCommandEncoder = mRenderCommandEncoder;
+        mButton.mRenderCommandEncoder = mRenderCommandEncoder;
+        mGraph.mRenderCommandEncoder  = mRenderCommandEncoder;
+    }
+
 
     CGSize drawableSize = view->drawableSize();
     
@@ -216,230 +227,4 @@ void AnimatedRenderer::setBottomLeftClicked(bool clicked)
     mAudioRenderer->osc.setFrequency(349.23);
 }
 
-void AnimatedRenderer::BuildBorder(game_vertex *vertices, uint32_t& vCount)
-{
-    //==============================================
-    //Left bar
-    //==============================================
-    constexpr float columnWidth  = 20.f;
-    constexpr float columnHeight = GLOBAL_HEIGHT;
-    const uint32_t leftBarStart  = vCount;
-    mUniforms.materialId         = MAT_BOTTOM_LEFT;
-
-
-    drawRect(vertices,
-               &vCount,
-               columnWidth,
-               columnHeight,
-               blue,
-               -GLOBAL_WIDTH * 0.5f,
-               -GLOBAL_HEIGHT * 0.5f);
-
-    const uint32_t squareACount = vCount - leftBarStart;
-
-    mRenderCommandEncoder->setVertexBytes(&mUniforms,
-                                          sizeof(Uniforms),
-                                          11);
-
-    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
-                                            sizeof(Uniforms),
-                                            11);
-
-    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
-                                          leftBarStart,
-                                          squareACount);
-    //==============================================
-    //Right bar
-    //==============================================
-    const uint32_t squareBStart = vCount;
-
-    mUniforms.materialId = MAT_BOTTOM_LEFT;
-
-    drawRect(vertices,
-               &vCount,
-                columnWidth,
-                columnHeight,
-               blue,
-               (GLOBAL_WIDTH * 0.5f) - columnWidth,
-               -GLOBAL_HEIGHT * 0.5f);
-
-
-    const uint32_t squareBCount = vCount - squareBStart;
-
-    mRenderCommandEncoder->setVertexBytes(&mUniforms,
-                                          sizeof(Uniforms),
-                                          11);
-
-    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
-                                            sizeof(Uniforms),
-                                            11);
-
-    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
-                                          squareBStart,
-                                          squareBCount);
-
-    //==============================================
-    //Top Bar
-    //==============================================
-    const uint32_t topBarStart   = vCount;
-    constexpr float topBarHeight = 20.f;
-    constexpr float topBarWidth  = GLOBAL_WIDTH - (topBarHeight * 2.0f);
-
-    mUniforms.materialId = MAT_BOTTOM_LEFT;
-
-    drawRect(vertices,
-               &vCount,
-                topBarWidth,
-                topBarHeight,
-               blue,
-               (-GLOBAL_WIDTH * 0.5f) + topBarHeight,
-               GLOBAL_HEIGHT * 0.5f - topBarHeight);
-
-
-    const uint32_t topBarCount = vCount - topBarStart;
-
-    mRenderCommandEncoder->setVertexBytes(&mUniforms,
-                                          sizeof(Uniforms),
-                                          11);
-
-    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
-                                            sizeof(Uniforms),
-                                            11);
-
-    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
-                                          topBarStart,
-                                          topBarCount);
-
-    //==============================================
-    //Bottom Bar
-    //==============================================
-    const uint32_t bottomBarStart   = vCount;
-    constexpr float bottomBarHeight = 20.f;
-    constexpr float bottomBarWidth  = GLOBAL_WIDTH - (bottomBarHeight * 2.0f);
-
-    mUniforms.materialId = MAT_BOTTOM_LEFT;
-
-    drawRect(vertices,
-               &vCount,
-                bottomBarWidth,
-                bottomBarHeight,
-               blue,
-               (-GLOBAL_WIDTH * 0.5f) + topBarHeight,
-               (-GLOBAL_HEIGHT * 0.5f));
-
-
-    const uint32_t bottomBarCount = vCount - bottomBarStart;
-
-    mRenderCommandEncoder->setVertexBytes(&mUniforms,
-                                          sizeof(Uniforms),
-                                          11);
-
-    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
-                                            sizeof(Uniforms),
-                                            11);
-
-    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
-                                          bottomBarStart,
-                                          bottomBarCount);
-}
-
-void AnimatedRenderer::BuildButton(game_vertex *vertices, uint32_t& vCount)
-{
-    //==============================================
-    //Button Circle
-    //==============================================
-    const uint32_t circleStart = vCount;//6
-
-    mUniforms.materialId = BUTTON;
-    float buttonSize      = 133.f;
-    drawCircle(vertices,
-               &vCount,
-               buttonSize,
-               blue,
-               -GLOBAL_WIDTH * 0.5f + buttonSize * 0.33f,
-               -GLOBAL_HEIGHT * 0.5f + buttonSize * 0.33f);
-
-    uint32_t circleCount = vCount - circleStart;
-
-    mRenderCommandEncoder->setVertexBytes(&mUniforms,
-                                          sizeof(Uniforms),
-                                          11);
-
-    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
-                                            sizeof(Uniforms),
-                                            11);
-
-    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
-                                          circleStart,
-                                          circleCount);
-}
-
-void AnimatedRenderer::BuildGraph(game_vertex *vertices, uint32_t& vCount)
-{
-    //==================================
-    //X Axis
-    //==================================
-    const uint32_t xAxisStart   = vCount;
-    constexpr float xAxisHeight = 2.0f;
-    constexpr float xAxisWidth  = 333.f;
-    constexpr float widthDiff  = GLOBAL_WIDTH - xAxisWidth;
-
-    mUniforms.materialId = MAT_BOTTOM_LEFT;
-
-    drawRect(vertices,
-               &vCount,
-                xAxisWidth,
-                xAxisHeight,
-               blue,
-               (-GLOBAL_WIDTH * 0.5f) + widthDiff * 0.5f,
-               0.f);
-
-
-    const uint32_t xAxisCount = vCount - xAxisStart;
-
-    mRenderCommandEncoder->setVertexBytes(&mUniforms,
-                                          sizeof(Uniforms),
-                                          11);
-
-    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
-                                            sizeof(Uniforms),
-                                            11);
-
-    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
-                                          xAxisStart,
-                                          xAxisCount);
-
-    //==================================
-    //Y Axis
-    //==================================
-    const uint32_t yAxisStart   = vCount;
-    constexpr float yAxisHeight = 333.0f;
-    constexpr float heightDiff  = GLOBAL_HEIGHT - yAxisHeight;
-    constexpr float yAxisWidth  = 2.f;
-
-    mUniforms.materialId = MAT_BOTTOM_LEFT;
-
-    drawRect(vertices,
-               &vCount,
-                yAxisWidth,
-                yAxisHeight,
-               blue,
-               0.f,
-               (-GLOBAL_HEIGHT * 0.5f) + heightDiff * 0.5f);
-
-
-    const uint32_t yAxisCount = vCount - xAxisStart;
-
-    mRenderCommandEncoder->setVertexBytes(&mUniforms,
-                                          sizeof(Uniforms),
-                                          11);
-
-    mRenderCommandEncoder->setFragmentBytes(&mUniforms,
-                                            sizeof(Uniforms),
-                                            11);
-
-    mRenderCommandEncoder->drawPrimitives(MTL::PrimitiveType::PrimitiveTypeTriangle,
-                                          yAxisStart,
-                                          yAxisCount);
-}
 

@@ -5,6 +5,7 @@
 #ifndef DSPANDSHADERS_RECTANGLEGEO_H
 #define DSPANDSHADERS_RECTANGLEGEO_H
 
+#include "SquareGeo.h"
 #include "../UI/Common.h"
 
 inline void drawRect (game_vertex *vertices,

@@ -18,6 +18,7 @@ vertex RasterizerData vertexMain(uint vertexID [[ vertex_id ]],
     {
         case MAT_BOTTOM_LEFT:
         case BUTTON:
+        case MAT_GRID:
         default:
             out.position = float4(normalizedPositionX,
                                   normalizedPositionY,

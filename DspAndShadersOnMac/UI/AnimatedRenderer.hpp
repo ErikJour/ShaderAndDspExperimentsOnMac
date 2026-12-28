@@ -12,6 +12,9 @@
 #include <stdio.h>
 #include "Common.h"
 #include "../Audio/AudioRenderer.h"
+#include "../Components/AnimatedBorder.h"
+#include "../Components/AnimatedButton.h"
+#include "../Components/AnimatedGraph.h"
 #include "../Geometries/SquareGeo.h"
 #include "../Geometries/CircleGeo.h"
 #include "../Geometries/RectangleGeo.h"
@@ -35,9 +38,6 @@ public:
     void MouseDown(float x, float y);
     void MouseUp(float x, float y);
     void setBottomLeftClicked(bool clicked);
-    void BuildBorder(game_vertex *vertices, uint32_t& vCount);
-    void BuildButton(game_vertex *vertices, uint32_t& vCount);
-    void BuildGraph(game_vertex *vertices, uint32_t& vCount);
 
 //    void setBottomRightClicked(bool clicked);
 //    void setTopLeftClicked(bool clicked);
@@ -57,6 +57,9 @@ private:
     dispatch_semaphore_t                         mFrameBoundarySemaphore;
     uint32_t                                     mCurrentFrameIndex;
     float                                        mAudioData{};
+    AnimatedBorder                               mBorder{};
+    AnimatedButton                               mButton{};
+    AnimatedGraph                                mGraph{};
 
 };
 

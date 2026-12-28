@@ -11,7 +11,7 @@
 #endif
 
 #define GLOBAL_WIDTH  700
-#define GLOBAL_HEIGHT 394
+#define GLOBAL_HEIGHT 700
 
 #ifndef __METAL_VERSION__
 // CPU-only global variable declaration
@@ -39,8 +39,9 @@ typedef struct {
 //Shader materials
 typedef enum :uint32_t {
 
-    MAT_BOTTOM_LEFT  = 0,
-    BUTTON           = 1,
+    MAT_BOTTOM_LEFT = 0,
+    BUTTON          = 1,
+    MAT_GRID        = 2,
     MAT_COUNT
 } MaterialId;
 
