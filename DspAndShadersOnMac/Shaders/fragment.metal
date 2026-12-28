@@ -1,7 +1,7 @@
-#include "sharedShader.h"
-#include "squareShader.h"
-#include "circleShader.h"
-#include "gridShader.h"
+#include "sharedShader.metal"
+#include "squareShader.metal"
+#include "circleShader.metal"
+#include "gridShader.metal"
 
 
 fragment float4 fragmentMain(RasterizerData in [[stage_in]],

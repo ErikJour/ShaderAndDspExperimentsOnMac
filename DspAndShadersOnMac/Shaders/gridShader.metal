@@ -12,13 +12,14 @@ inline float4 fragmentGrid(RasterizerData in,
 {
     //Uv and color
     float2 vUv          = in.uv;
-    float3 color        = float3(1.0f,
-                                 1.0f,
-                                 1.0);
+    float lineThickness = 0.97f;
+    float numSquares    = 10.0f;
 
-    color               = float3(color);
+    float strength = step(lineThickness, fract(vUv.x * numSquares));
+    strength += step(lineThickness, fract(vUv.y * numSquares));
 
-    return simd::float4(color, 1.0);
+
+    return simd::float4(float3(strength), 1.0);
 }
 
 #endif //DSPANDSHADERS_GRIDSHADER_H

@@ -1,4 +1,4 @@
-#include "sharedShader.h"
+#include "sharedShader.metal"
 
 vertex RasterizerData vertexMain(uint vertexID [[ vertex_id ]],
                                 constant game_vertex *vertexArray [[ buffer(0) ]],

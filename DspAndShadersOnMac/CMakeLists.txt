@@ -22,7 +22,6 @@ add_executable(DspAndShaders MACOSX_BUNDLE
         UI/AnimatedView.cpp
         UI/MouseHandler.mm
         Audio/AudioRenderer.mm
-        Shaders/circleShader.h
         Geometries/RectangleGeo.h
         Components/AnimatedGraph.cpp
         Components/AnimatedGraph.h
@@ -32,8 +31,6 @@ add_executable(DspAndShaders MACOSX_BUNDLE
         Components/AnimatedBorder.h
         DataStructures/AnimatedRcu.cpp
         DataStructures/AnimatedRcu.h
-        Shaders/gridShader.h
-
 )
 
 set_target_properties(DspAndShaders PROPERTIES
@@ -105,10 +102,10 @@ add_custom_command(
         DEPENDS
         ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/vertex.metal
         ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/fragment.metal
-        ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/sharedShader.h
-        ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/squareShader.h
-        ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/circleShader.h
-        ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/gridShader.h
+        ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/sharedShader.metal
+        ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/squareShader.metal
+        ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/circleShader.metal
+        ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/gridShader.metal
         ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/Helpers/PerlinNoise.h
         ${CMAKE_CURRENT_SOURCE_DIR}/UI/Common.h
 
