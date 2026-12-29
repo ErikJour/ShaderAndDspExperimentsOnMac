@@ -10,6 +10,7 @@ fragment float4 fragmentMain(RasterizerData in [[stage_in]],
     if (uniforms.materialId == MAT_BOTTOM_LEFT)  { return fragmentPlane  (in, uniforms); }
     if (uniforms.materialId == BUTTON)           { return fragmentCircle (in, uniforms); }
     if (uniforms.materialId == MAT_GRID)         { return fragmentGrid   (in, uniforms); }
+    if (uniforms.materialId == MAT_TEXT)         { return in.color; }
     
     return in.color;
 }

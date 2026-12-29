@@ -18,6 +18,7 @@ AnimatedRenderer::AnimatedRenderer(MTL::Device* device, MyRenderer* audioRendere
     mBorder.init(mUniforms);
     mButton.init(mUniforms);
     mGraph.init(mUniforms);
+    mText.init(mUniforms);
 }
 
 AnimatedRenderer::~AnimatedRenderer() {
@@ -126,6 +127,7 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
     mGraph.BuildBackgroundLines(vertices, vertexCount);
     mGraph.BuildXYAxes(vertices, vertexCount);
     mButton.BuildButton(vertices, vertexCount);
+    mText.BuildText(vertices, vertexCount);
 
 }
 
@@ -158,6 +160,7 @@ void AnimatedRenderer::Draw(const MTK::View *view) {
         mBorder.mRenderCommandEncoder = mRenderCommandEncoder;
         mButton.mRenderCommandEncoder = mRenderCommandEncoder;
         mGraph.mRenderCommandEncoder  = mRenderCommandEncoder;
+        mText.mRenderCommandEncoder   = mRenderCommandEncoder;
     }
 
 

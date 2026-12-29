@@ -23,6 +23,7 @@ add_executable(DspAndShaders MACOSX_BUNDLE
         UI/MouseHandler.mm
         Audio/AudioRenderer.mm
         Geometries/RectangleGeo.h
+        Geometries/glyphGeometry.h
         Components/AnimatedGraph.cpp
         Components/AnimatedGraph.h
         Components/AnimatedButton.cpp
@@ -147,3 +148,16 @@ elseif (ENABLE_TSAN)
     add_compile_options(-fsanitize=thread -g)
     add_link_options(-fsanitize=thread)
 endif()
+
+#Font=========================================================================
+set(FONT_PATH "${CMAKE_CURRENT_SOURCE_DIR}/Text/Arial.ttf")
+
+configure_file(
+        "${CMAKE_CURRENT_SOURCE_DIR}/Text/FontConfig.h.in"
+        "${CMAKE_CURRENT_BINARY_DIR}/generated/FontConfig.h"
+        @ONLY
+)
+
+target_include_directories(DspAndShaders PRIVATE
+        "${CMAKE_CURRENT_BINARY_DIR}/generated"
+)

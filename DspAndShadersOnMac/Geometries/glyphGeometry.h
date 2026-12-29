@@ -8,28 +8,24 @@
 #include <vector>
 #include <cstdint>
 #include <cmath>
-#include "FontReader.h"
-#include "FontParser.h"
-#include <array>
+#include "../Text/FontReader.h"
+#include "../Text/FontParser.h"
 #include <string>
 #include <algorithm>
 #include <numeric>
-#include <cameraState.h>
+#include "../UI/Common.h"
 
-
-struct GlyphVertex {
-    float x, y, z;
-    float nx, ny, nz;
-    float r, g, b;
-};
-
-using GlyphIndex = uint16_t;
+// A string's triangles, flattened to a plain list (three points per triangle) in em units:
+// the baseline starts at (0, 0) and a font size of 1 is one unit tall.
+using GlyphMesh = std::vector<vector_float2>;
 
 enum class GlyphStyle { Outline, Filled };
 
 class GlyphGeometry
 {
 public:
+    using vec2 = vector_float2;
+
     static vec2 linearInterpolation(const vec2 start, const vec2 end, const float time)
     {
         return start + (end - start) * time;
@@ -42,32 +38,20 @@ public:
         return linearInterpolation(intermediateA, intermediateB, time);
     }
 
-    static void drawLine(std::vector<GlyphVertex>& verts,
-                     std::vector<GlyphIndex>&  indices,
-                     const vec2 a, const vec2 b,
-                     const float half,                  // lineWidth * 0.5f
-                     const float cr = 1.0f, const float cg = 1.0f, const float cb = 1.0f)
+    static void drawLine(GlyphMesh& mesh,
+                         const vec2 a, const vec2 b,
+                         const float half)              // lineWidth * 0.5f
     {
         const float dx = b.x - a.x, dy = b.y - a.y;
         const float len = std::sqrt(dx * dx + dy * dy);
         if (len < 1e-6f) return;
 
-        const float px = -dy / len * half;
-        const float py =  dx / len * half;
+        const vec2 normal { -dy / len * half, dx / len * half };
 
-        const auto base = static_cast<GlyphIndex>(verts.size());
+        const vec2 a1 = a + normal, a2 = a - normal;
+        const vec2 b1 = b + normal, b2 = b - normal;
 
-        verts.push_back({ a.x + px, a.y + py, 0.0f,  0, 0, 1,  cr, cg, cb });
-        verts.push_back({ a.x - px, a.y - py, 0.0f,  0, 0, 1,  cr, cg, cb });
-        verts.push_back({ b.x + px, b.y + py, 0.0f,  0, 0, 1,  cr, cg, cb });
-        verts.push_back({ b.x - px, b.y - py, 0.0f,  0, 0, 1,  cr, cg, cb });
-
-        indices.push_back(base);
-        indices.push_back(static_cast<GlyphIndex>(base + 1));
-        indices.push_back(static_cast<GlyphIndex>(base + 2));
-        indices.push_back(static_cast<GlyphIndex>(base + 1));
-        indices.push_back(static_cast<GlyphIndex>(base + 3));
-        indices.push_back(static_cast<GlyphIndex>(base + 2));
+        mesh.insert(mesh.end(), { a1, a2, b1,  a2, b2, b1 });
     }
 
     //--- contour extraction -----------------------------------------------------------------
@@ -169,9 +153,8 @@ public:
         return contours;
     }
 
-    static void buildOutline(std::vector<GlyphVertex>& verts,
-                             std::vector<GlyphIndex>&  indices,
-                             const GlyphData&          glyph,
+    static void buildOutline(GlyphMesh&       mesh,
+                             const GlyphData& glyph,
                              const float penX        = 0.0f,
                              const float unitsPerEm  = 1000.0f,
                              const float lineWidth   = 0.006f,
@@ -185,7 +168,7 @@ public:
             auto scaled = [&](const vec2 p) { return vec2 { p.x * inv + penX, p.y * inv }; };
 
             for (size_t i = 0; i < c.size(); ++i)
-                drawLine(verts, indices, scaled(c[i]), scaled(c[(i + 1) % c.size()]), half);
+                drawLine(mesh, scaled(c[i]), scaled(c[(i + 1) % c.size()]), half);
         }
     }
 
@@ -512,9 +495,8 @@ public:
         if (ring.size() == 3) { tris.push_back(ring[0]); tris.push_back(ring[1]); tris.push_back(ring[2]); }
     }
 
-    static void buildFilled(std::vector<GlyphVertex>& verts,
-                            std::vector<GlyphIndex>&  indices,
-                            const GlyphData&          glyph,
+    static void buildFilled(GlyphMesh&       mesh,
+                            const GlyphData& glyph,
                             const float penX        = 0.0f,
                             const float unitsPerEm  = 1000.0f,
                             const int   resolution  = 8)
@@ -580,25 +562,17 @@ public:
 
             std::vector<uint32_t> tris;
             earClip(poly, tris);
-            if (tris.empty()) continue;
-
-            const auto base = static_cast<GlyphIndex>(verts.size());
-            for (const vec2 p : poly)
-                verts.push_back({ p.x * inv + penX, p.y * inv, 0.0f,  0, 0, 1,  1, 1, 1 });
             for (const uint32_t t : tris)
-                indices.push_back(static_cast<GlyphIndex>(base + t));
+                mesh.push_back(vec2 { poly[t].x * inv + penX, poly[t].y * inv });
         }
     }
 
-    static void buildString(std::vector<GlyphVertex>& verts,
-                            std::vector<GlyphIndex>&  indices,
-                            FontParser&               font,
-                            const std::string&        text,
-                            const GlyphStyle          style     = GlyphStyle::Filled,
-                            const float               lineWidth = 0.012f)
+    static GlyphMesh buildString(FontParser&        font,
+                                 const std::string& text,
+                                 const GlyphStyle   style     = GlyphStyle::Filled,
+                                 const float        lineWidth = 0.012f)
     {
-        verts.clear();
-        indices.clear();
+        GlyphMesh mesh;
 
         const float upem = static_cast<float>(font.unitsPerEm());
         const float inv  = 1.0f / upem;
@@ -609,26 +583,49 @@ public:
             const uint16_t  gi = font.glyphIndexForChar(static_cast<unsigned char>(c));
             const GlyphData g  = font.getGlyphByIndex(gi);
 
-            if (style == GlyphStyle::Filled) buildFilled (verts, indices, g, penX, upem);
-            else                             buildOutline(verts, indices, g, penX, upem, lineWidth);
+            if (style == GlyphStyle::Filled) buildFilled (mesh, g, penX, upem);
+            else                             buildOutline(mesh, g, penX, upem, lineWidth);
 
             penX += static_cast<float>(g.advanceWidth) * inv;
         }
-    }
 
-    // scale: em-units -> scene units.  position: where the string's baseline origin sits.
-    static std::array<float, 16> makeTextModel(float sx, float sy, float sz,
-                                               float tx, float ty, float tz)
-    {
-        return {
-            sx,  0,   0,   0,
-            0,   sy,  0,   0,
-            0,   0,   sz,  0,
-            tx,  ty,  tz,  1
-        };
+        return mesh;
     }
 };
 
+// Same contract as drawRect / drawCircle: appends triangles to the shared vertex buffer.
+// Offsets are from the window center and place the left end of the baseline.
+inline void drawText(game_vertex *vertices,
+                     uint32_t *vertexCount,
+                     const GlyphMesh& mesh,
+                     float fontSize,
+                     vector_float4 color,
+                     float offsetX,
+                     float offsetY)
+{
+    if (mesh.empty()) return;
 
+    const float originX = GLOBAL_WIDTH  * 0.5f + offsetX;
+    const float originY = GLOBAL_HEIGHT * 0.5f + offsetY;
+
+    // UVs run 0 to 1 across the bounds of the whole string
+    vector_float2 lo = mesh.front(), hi = mesh.front();
+    for (const vector_float2 p : mesh)
+    {
+        lo = simd_min(lo, p);
+        hi = simd_max(hi, p);
+    }
+    const vector_float2 size = hi - lo;
+
+    for (const vector_float2 p : mesh)
+    {
+        vertices[(*vertexCount)++] = {{ originX + p.x * fontSize,
+                                        originY + p.y * fontSize,
+                                        0.0f,
+                                        1.0f },
+                                        color,
+                                        (p - lo) / size };
+    }
+}
 
 #endif // GLYPHGEOMETRY_H
