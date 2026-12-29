@@ -7,6 +7,9 @@
 #include "AnimatedDelegate.h"
 #include <CoreGraphics/CoreGraphics.h>
 #include "MouseHandler.h"
+#include "../Text/TextReader.h"
+
+const std::string fontPath = "/Users/erikjourgensen/Desktop/Dec2026/Repositories/DspAndShadersOnMac/DspAndShadersOnMac/Text/Arial.ttf";
 
 
 AppDelegate::~AppDelegate() {
@@ -20,6 +23,8 @@ void AppDelegate::applicationDidFinishLaunching(NS::Notification* notification)
 {
 
     //startAudio(&mAudioRenderer);
+
+    ParseFont(fontPath);
 
     mDevice = MTL::CreateSystemDefaultDevice();
     

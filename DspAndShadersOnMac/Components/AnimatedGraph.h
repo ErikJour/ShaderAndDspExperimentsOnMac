@@ -13,6 +13,11 @@ inline constexpr vector_float4 graphBlue = {   0.0f,
                                                 0.0f,
                                                 1.0f,
                                                 1.0f };
+
+constexpr float axisLength = 500.f;
+constexpr float axisWidth  = 4.0f;
+constexpr float centered   = axisWidth * 0.5f;
+
 class AnimatedGraph {
 public:
     AnimatedGraph()  = default;

@@ -10,8 +10,7 @@ void AnimatedGraph::init(const Uniforms& uniforms)
 }
 void AnimatedGraph::BuildXYAxes(game_vertex *vertices, uint32_t& vCount)
 {
-    constexpr float axisLength = 500.f;
-    constexpr float axisWidth  = 2.0f;
+
 
     //==================================
     //X Axis
@@ -27,7 +26,7 @@ void AnimatedGraph::BuildXYAxes(game_vertex *vertices, uint32_t& vCount)
                 axisWidth,
                graphBlue,
                (-GLOBAL_WIDTH * 0.5f) + widthDiff * 0.5f,
-               0.f);
+               -centered);
 
 
     const uint32_t xAxisCount = vCount - xAxisStart;
