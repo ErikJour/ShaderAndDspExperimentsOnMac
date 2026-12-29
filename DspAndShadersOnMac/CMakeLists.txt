@@ -35,6 +35,8 @@ add_executable(DspAndShaders MACOSX_BUNDLE
         Text/TextReader.h
         Text/TextRenderer.cpp
         Text/TextRenderer.h
+        Components/AnimatedSine.cpp
+        Components/AnimatedSine.h
 )
 
 set_target_properties(DspAndShaders PROPERTIES

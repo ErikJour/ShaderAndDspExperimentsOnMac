@@ -11,8 +11,8 @@ void TextRenderer::init(const Uniforms& uniforms)
 
     try {
         FontParser font{PluginConfig::fontPath};
-        mTitle = GlyphGeometry::buildString(font, "+1");
-        mTitleTwo = GlyphGeometry::buildString(font, "-1");
+        mTitle      = GlyphGeometry::buildString(font, "+1");
+        mTitleTwo   = GlyphGeometry::buildString(font, "-1");
         mTitleThree = GlyphGeometry::buildString(font, "Time");
     } catch (const std::exception& e) {
         std::cout << "Failed to build text: " << e.what() << "\n";

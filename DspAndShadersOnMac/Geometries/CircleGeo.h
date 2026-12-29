@@ -36,20 +36,23 @@ inline void drawCircle (game_vertex *vertices,
     //Offset allows us to actually move the circle around
     float centerX     = GLOBAL_WIDTH  * scaleB + xOffset;
     float centerY     = GLOBAL_HEIGHT * scaleB + yOffset;
+
     vector_float2 centerPoint = { centerX,
                                   centerY };
+
     vector_float2 centerUv = { 0.5f,
                                0.5f };
 
     side *= circleScale;
 
     //2 -> Compute N perimeter coordinates for the circle=====================
-    int numPoints = 128;
-    std::array<vector_float2, 128> points{};
+    constexpr int numPoints = 128;
+
+    std::array<vector_float2, numPoints> points{};
     
     for (int i = 0; i < numPoints; i++) {
-        
-        float angle = static_cast<float>(i) * 2.0f * static_cast<float>(PI) / static_cast<float>(numPoints);
+
+        const float angle = static_cast<float>(i) * 2.0f * static_cast<float>(PI) / static_cast<float>(numPoints);
         float x     = centerX + side * std::cos(angle);
         float y     = centerY + side * std::sin(angle);
         points[static_cast<size_t>(i)]   = { x, y };

@@ -16,9 +16,6 @@ inline void drawRect (game_vertex *vertices,
                         float offsetX,
                         float offsetY)
 {
-    // float centerX     = GLOBAL_WIDTH  * scale + offsetX; //350
-    // float centerY     = GLOBAL_HEIGHT * scale + offsetY; //197
-
     //Calculate the four indices
     float minX = GLOBAL_WIDTH  * scale + offsetX;
     float maxX = minX + width;

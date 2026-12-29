@@ -7,15 +7,8 @@
 inline float4 fragmentCircle(RasterizerData in,
                             constant Uniforms &uniforms)
 {
-//Uv and color
-float2 vUv          = in.uv;
-float3 color        = float3(vUv.x,
-                             vUv.y,
-                             1.0);
 
-color               = float3(color);
-
-return simd::float4(color, 1.0);
+return simd::float4(float3(0.7, 0.4, 0.0), 1.0);
 }
 
 
