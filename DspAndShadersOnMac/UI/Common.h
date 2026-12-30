@@ -43,6 +43,7 @@ typedef enum :uint32_t {
     BUTTON          = 1,
     MAT_GRID        = 2,
     MAT_TEXT        = 3,
+    MAT_SINE        = 4,
     MAT_COUNT
 } MaterialId;
 

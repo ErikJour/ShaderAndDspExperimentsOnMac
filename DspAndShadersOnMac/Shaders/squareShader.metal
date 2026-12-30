@@ -45,5 +45,6 @@ inline float4 fragmentPlane(RasterizerData in,
     color               = float3(deep);
     
     return float4(color, 1.0);
+//    return float4(1.0, 0.0, 0.0, 1.0);
 }
 

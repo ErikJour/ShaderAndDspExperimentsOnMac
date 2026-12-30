@@ -20,13 +20,13 @@ void AnimatedSine::BuildSine(game_vertex *vertices, uint32_t& vCount)
 
     drawSine(vertices,
                &vCount,
-               2.0,
+               1.0,
                6.0,
                sineBlue,
                -250,
                -3.0,
                250.0,
-               2.0);
+               1.0);
 
     const uint32_t circleCount = vCount - circleStart;
 

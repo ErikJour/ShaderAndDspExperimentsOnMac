@@ -37,6 +37,11 @@ add_executable(DspAndShaders MACOSX_BUNDLE
         Text/TextRenderer.h
         Components/AnimatedSine.cpp
         Components/AnimatedSine.h
+        Components/AnimatedLine.cpp
+        Components/AnimatedLine.h
+        Geometries/LineGeo.h
+        Components/AnimatedLine.cpp
+        Components/AnimatedLine.h
 )
 
 set_target_properties(DspAndShaders PROPERTIES
@@ -112,6 +117,7 @@ add_custom_command(
         ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/squareShader.metal
         ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/circleShader.metal
         ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/gridShader.metal
+        ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/sineShader.metal
         ${CMAKE_CURRENT_SOURCE_DIR}/Shaders/Helpers/PerlinNoise.h
         ${CMAKE_CURRENT_SOURCE_DIR}/UI/Common.h
 
