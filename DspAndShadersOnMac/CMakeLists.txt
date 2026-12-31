@@ -39,6 +39,7 @@ add_executable(DspAndShaders MACOSX_BUNDLE
         Geometries/LineGeo.h
         Components/AnimatedLine.cpp
         Components/AnimatedLine.h
+        DataStructures/AnimatedMailbox.h
 )
 
 set_target_properties(DspAndShaders PROPERTIES
