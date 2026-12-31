@@ -9,15 +9,11 @@
 #define AnimatedRenderer_hpp
 #include <Metal/Metal.hpp>
 #include <MetalKit/MetalKit.hpp>
-#include <stdio.h>
 #include "Common.h"
 #include "../Audio/AudioRenderer.h"
 #include "../Components/AnimatedBorder.h"
 #include "../Components/AnimatedButton.h"
 #include "../Components/AnimatedGraph.h"
-#include "../Geometries/SquareGeo.h"
-#include "../Geometries/CircleGeo.h"
-#include "../Geometries/RectangleGeo.h"
 #include "../Text/TextRenderer.h"
 #include "../Components/AnimatedLine.h"
 
@@ -31,19 +27,15 @@ class AnimatedRenderer {
 public:
     explicit AnimatedRenderer(MTL::Device* device, MyRenderer* audioRenderer);
     ~AnimatedRenderer();
-
+    void InitObjects();
     void SetUniforms();
-    void RenderMeshes(game_vertex *vertices);
+    void RenderMeshes(animated_vertex *vertices);
     void Draw(const MTK::View* view);
     void BuildShaders();
     void BuildBuffers();
     void MouseDown(float x, float y);
     void MouseUp(float x, float y);
     void setBottomLeftClicked(bool clicked);
-
-//    void setBottomRightClicked(bool clicked);
-//    void setTopLeftClicked(bool clicked);
-//    void setTopRightClicked(bool clicked);
    
 private:
     MTL::Device*                                 mDevice;
@@ -52,10 +44,9 @@ private:
     MTL::CommandQueue*                           mCommandQueue;
     MTL::RenderCommandEncoder*                   mRenderCommandEncoder = nullptr;
     MTL::RenderPipelineState*                    mPipelineState{};
-    GameRenderCommands                           mGameRenderCommands{};
+    AnimatedRenderCommands                       mGameRenderCommands{};
     Uniforms                                     mUniforms{};
     MyRenderer*                                  mAudioRenderer;
-//    UInt32                                       mX{0};
     dispatch_semaphore_t                         mFrameBoundarySemaphore;
     uint32_t                                     mCurrentFrameIndex;
     float                                        mAudioData{};

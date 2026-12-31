@@ -22,7 +22,8 @@ public:
     AnimatedLine()  = default;
     ~AnimatedLine() = default;
     void init(const Uniforms& uniforms);
-    void BuildLine(game_vertex *vertices, uint32_t& vCount);
+    void SetMaterial() ;
+    void BuildLine(animated_vertex *vertices, uint32_t& vCount);
 
     MTL::RenderCommandEncoder* mRenderCommandEncoder = nullptr;
 

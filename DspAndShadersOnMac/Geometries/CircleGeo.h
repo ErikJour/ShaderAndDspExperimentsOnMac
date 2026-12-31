@@ -25,7 +25,7 @@ inline vector_float2 getUv(vector_float2 vec,
     return vector_float2 { u, v};
 }
 
-inline void drawCircle (game_vertex *vertices,
+inline void drawCircle (animated_vertex *vertices,
                         uint32_t *vertexCount,
                         float side,
                         vector_float4 color,
@@ -63,7 +63,7 @@ inline void drawCircle (game_vertex *vertices,
         //Vertex 1
         vector_float2 one = points[static_cast<size_t>(i)];
         vector_float2 uV = getUv(one, centerPoint, side);
-        game_vertex v1 = {{one.x,
+        animated_vertex v1 = {{one.x,
                                     one.y,
                                     0.0f,
                                     1.0f },
@@ -74,7 +74,7 @@ inline void drawCircle (game_vertex *vertices,
         //Handle wrap around on vertex 2
         vector_float2 two = points[(static_cast<size_t>(i) + 1) % static_cast<size_t>(numPoints)];
         uV = getUv(two, centerPoint, side);
-        game_vertex v2 = {{two.x,
+        animated_vertex v2 = {{two.x,
                                     two.y,
                                     0.0f,
                                     1.0f },
@@ -83,7 +83,7 @@ inline void drawCircle (game_vertex *vertices,
         vertices[(*vertexCount)++] = v2;
 
         //Vertex 3 is the center of the circle
-        game_vertex v3 = {{centerPoint.x,
+        animated_vertex v3 = {{centerPoint.x,
                                     centerPoint.y,
                                     0.0f,
                                     1.0f },

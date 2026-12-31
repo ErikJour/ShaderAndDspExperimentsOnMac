@@ -1,15 +1,9 @@
 #include "sharedShader.metal"
-
-inline float4 vertexSine(float2 uv, float2 position)
-{
-    const float amplitude = 0.3;
-    position.y += amplitude * sin(2.0 * M_PI_F * uv.x);
-    return float4(position, 0.0, 1.0);
-}
+#include "sineShader.metal"
 
 
 vertex RasterizerData vertexMain(uint vertexID [[ vertex_id ]],
-                                constant game_vertex *vertexArray [[ buffer(0) ]],
+                                constant animated_vertex *vertexArray [[ buffer(0) ]],
                                 constant Uniforms &uniforms [[buffer(11)]])
 {
     RasterizerData out;

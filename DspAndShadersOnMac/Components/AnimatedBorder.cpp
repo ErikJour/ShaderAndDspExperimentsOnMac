@@ -8,7 +8,7 @@ void AnimatedBorder::init(const Uniforms& uniforms)
 {
     mUniforms             = uniforms;
 }
-void AnimatedBorder::BuildBorder(game_vertex *vertices, uint32_t& vCount)
+void AnimatedBorder::BuildBorder(animated_vertex *vertices, uint32_t& vCount)
 {
     //==============================================
     //Left bar

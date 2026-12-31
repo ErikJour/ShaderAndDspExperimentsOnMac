@@ -23,8 +23,8 @@ public:
     AnimatedGraph()  = default;
     ~AnimatedGraph() = default;
     void init(const Uniforms& uniforms);
-    void BuildXYAxes(game_vertex *vertices, uint32_t& vCount);
-    void BuildBackgroundLines(game_vertex *vertices, uint32_t& vCount);
+    void BuildXYAxes(animated_vertex *vertices, uint32_t& vCount);
+    void BuildBackgroundLines(animated_vertex *vertices, uint32_t& vCount);
 
     MTL::RenderCommandEncoder* mRenderCommandEncoder = nullptr;
 

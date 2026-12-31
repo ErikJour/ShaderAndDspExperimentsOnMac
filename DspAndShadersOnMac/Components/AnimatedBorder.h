@@ -20,7 +20,7 @@ public:
     AnimatedBorder()  = default;
     ~AnimatedBorder() = default;
     void init(const Uniforms& uniforms);
-    void BuildBorder(game_vertex *vertices, uint32_t& vCount);
+    void BuildBorder(animated_vertex *vertices, uint32_t& vCount);
 
     MTL::RenderCommandEncoder* mRenderCommandEncoder = nullptr;
 

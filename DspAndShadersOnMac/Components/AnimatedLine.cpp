@@ -4,22 +4,28 @@
 
 #include "AnimatedLine.h"
 
+#include <_inttypes.h>
+
 
 void AnimatedLine::init(const Uniforms& uniforms)
 {
-    mUniforms             = uniforms;
+    mUniforms = uniforms;
 }
 
-void AnimatedLine::BuildLine(game_vertex *vertices, uint32_t& vCount)
+void AnimatedLine::SetMaterial()
 {
+    mUniforms.materialId = MAT_SINE;
+}
 
+void AnimatedLine::BuildLine(animated_vertex *vertices, uint32_t& vCount)
+{
     const uint32_t lineStart = vCount;
 
-    mUniforms.materialId        = MAT_SINE;
+    SetMaterial();
 
     generateLine(vertices,
                &vCount,
-               600,
+               500,
                sineBlue,
                500,
                100,

@@ -22,7 +22,7 @@ public:
     AnimatedButton()  = default;
     ~AnimatedButton() = default;
     void init(const Uniforms& uniforms);
-    void BuildButton(game_vertex *vertices, uint32_t& vCount);
+    void BuildButton(animated_vertex *vertices, uint32_t& vCount);
 
     MTL::RenderCommandEncoder* mRenderCommandEncoder = nullptr;
 

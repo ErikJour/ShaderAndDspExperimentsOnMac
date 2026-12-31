@@ -8,7 +8,7 @@
 #include "SquareGeo.h"
 #include "../UI/Common.h"
 
-inline void drawRect (game_vertex *vertices,
+inline void drawRect (animated_vertex *vertices,
                         uint32_t *vertexCount,
                         float width,
                         float height,
@@ -23,22 +23,22 @@ inline void drawRect (game_vertex *vertices,
     float maxY = minY + height;
 
     //Create two triangles that form a square
-    game_vertex v1 = {{minX, minY, 0.0f, 1.0f }, color, {0.0f, 0.0f} };
+    animated_vertex v1 = {{minX, minY, 0.0f, 1.0f }, color, {0.0f, 0.0f} };
     vertices[(*vertexCount)++] = v1;
 
-    game_vertex v2 = {{minX, maxY, 0.0f, 1.0f }, color, {0.0f, 1.0f} };
+    animated_vertex v2 = {{minX, maxY, 0.0f, 1.0f }, color, {0.0f, 1.0f} };
     vertices[(*vertexCount)++] = v2;
 
-    game_vertex v3 = {{maxX, maxY, 0.0f, 1.0f }, color, {1.0f, 1.0f} };
+    animated_vertex v3 = {{maxX, maxY, 0.0f, 1.0f }, color, {1.0f, 1.0f} };
     vertices[(*vertexCount)++] = v3;
 
-    game_vertex v4 = {{minX, minY, 0.0f, 1.0f }, color, {0.0f, 0.0f} };
+    animated_vertex v4 = {{minX, minY, 0.0f, 1.0f }, color, {0.0f, 0.0f} };
     vertices[(*vertexCount)++] = v4;
 
-    game_vertex v5 = {{maxX, minY, 0.0f, 1.0f }, color, {1.0f, 0.0f} };
+    animated_vertex v5 = {{maxX, minY, 0.0f, 1.0f }, color, {1.0f, 0.0f} };
     vertices[(*vertexCount)++] = v5;
 
-    game_vertex v6 = {{maxX, maxY, 0.0f, 1.0f }, color, {1.0f, 1.0f} };
+    animated_vertex v6 = {{maxX, maxY, 0.0f, 1.0f }, color, {1.0f, 1.0f} };
     vertices[(*vertexCount)++] = v6;
 }
 

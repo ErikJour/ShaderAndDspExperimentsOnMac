@@ -15,16 +15,21 @@ AnimatedRenderer::AnimatedRenderer(MTL::Device* device, MyRenderer* audioRendere
     mCurrentFrameIndex      = 0;
     BuildShaders();
     BuildBuffers();
-    mBorder.init(mUniforms);
-    mButton.init(mUniforms);
-    mGraph.init(mUniforms);
-    mText.init(mUniforms);
-    mLine.init(mUniforms);
+    InitObjects();
 }
 
 AnimatedRenderer::~AnimatedRenderer() {
     mCommandQueue->release();
     mDevice->release();
+}
+
+void AnimatedRenderer::InitObjects()
+{
+    mBorder.init(mUniforms);
+    mButton.init(mUniforms);
+    mGraph.init(mUniforms);
+    mText.init(mUniforms);
+    mLine.init(mUniforms);
 }
 
 void AnimatedRenderer::SetUniforms()
@@ -60,6 +65,8 @@ void AnimatedRenderer::BuildShaders()
 
     MTL::RenderPipelineDescriptor* renderPipelineDescriptor = MTL::RenderPipelineDescriptor::alloc()->init();
 
+    // renderPipelineDescriptor->setRasterSampleCount(2);
+
     renderPipelineDescriptor->setVertexFunction( vertexFunction );
 
     renderPipelineDescriptor->setFragmentFunction( fragmentFunction );
@@ -76,7 +83,6 @@ void AnimatedRenderer::BuildShaders()
     colorAttachment->setDestinationRGBBlendFactor(MTL::BlendFactorOneMinusSourceAlpha);
     colorAttachment->setDestinationAlphaBlendFactor(MTL::BlendFactorOneMinusSourceAlpha);
 
-
     mPipelineState = mDevice->newRenderPipelineState( renderPipelineDescriptor, &error );
     if ( !mPipelineState ){
         std::cout << error->localizedDescription()->utf8String()<< "\n";
@@ -91,9 +97,8 @@ void AnimatedRenderer::BuildShaders()
 
 void AnimatedRenderer::BuildBuffers()
 {
-
-    const auto page = static_cast<unsigned long>(getpagesize());
-    const auto raw  = static_cast<NS::UInteger>(GLOBAL_WIDTH * GLOBAL_HEIGHT * sizeof(game_vertex));
+    const auto page     = static_cast<unsigned long>(getpagesize());
+    constexpr auto raw  = static_cast<NS::UInteger>(GLOBAL_WIDTH * GLOBAL_HEIGHT * sizeof(animated_vertex));
     NS::UInteger vertexBufferSize = (raw + page - 1) & ~(page - 1);
 
  
@@ -103,14 +108,15 @@ void AnimatedRenderer::BuildBuffers()
         auto *buf     = static_cast<VertexBuffer*>(malloc(sizeof(VertexBuffer)));
         
         //The buffer's position and color can be stored in here
-        buf->vertices = static_cast<game_vertex*>(mmap(nullptr, vertexBufferSize,
+        buf->vertices = static_cast<animated_vertex*>(mmap(nullptr, vertexBufferSize,
                                             PROT_READ | PROT_WRITE,
                                             MAP_PRIVATE | MAP_ANON, -1, 0));
         
         //Put this into a game render command
         mGameRenderCommands.vertexBuffer[i] = buf;
 
-        //We create a metal buffer that takes in position and color, is the size in bytes of pages (I think) multipled by aspect ratio
+        //We create a metal buffer that takes in position and color,
+        //is the size in bytes of pages (I think) multiplied by aspect ratio
         MTL::Buffer* metalBuffer = mDevice->newBuffer(buf->vertices,
                                                       vertexBufferSize,
                                                       MTL::ResourceStorageModeShared,
@@ -122,7 +128,7 @@ void AnimatedRenderer::BuildBuffers()
 
 }
 
-void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
+void AnimatedRenderer::RenderMeshes(animated_vertex *vertices) {
     uint32_t vertexCount         = 0;
     mBorder.BuildBorder(vertices, vertexCount);
     mGraph.BuildBackgroundLines(vertices, vertexCount);
@@ -130,7 +136,6 @@ void AnimatedRenderer::RenderMeshes(game_vertex *vertices) {
     mButton.BuildButton(vertices, vertexCount);
     mText.BuildText(vertices, vertexCount);
     mLine.BuildLine(vertices, vertexCount);
-
 }
 
 
@@ -139,9 +144,9 @@ void AnimatedRenderer::Draw(const MTK::View *view) {
     //Read about this in the Metal book
     dispatch_semaphore_wait(mFrameBoundarySemaphore, DISPATCH_TIME_FOREVER);
     //Current frame in the triple buffering I am guessing
-    uint32_t frameIndex   = mCurrentFrameIndex;
+    const uint32_t frameIndex   = mCurrentFrameIndex;
 
-    game_vertex *vertices = mGameRenderCommands.vertexBuffer[frameIndex]->vertices;
+    animated_vertex *vertices = mGameRenderCommands.vertexBuffer[frameIndex]->vertices;
 
     NS::AutoreleasePool* pool = NS::AutoreleasePool::alloc()->init();
 

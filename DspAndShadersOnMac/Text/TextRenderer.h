@@ -19,7 +19,7 @@ public:
     TextRenderer()  = default;
     ~TextRenderer() = default;
     void init(const Uniforms& uniforms);
-    void BuildText(game_vertex *vertices, uint32_t& vCount);
+    void BuildText(animated_vertex *vertices, uint32_t& vCount);
 
     MTL::RenderCommandEncoder* mRenderCommandEncoder = nullptr;
 

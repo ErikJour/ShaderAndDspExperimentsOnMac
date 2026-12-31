@@ -595,7 +595,7 @@ public:
 
 // Same contract as drawRect / drawCircle: appends triangles to the shared vertex buffer.
 // Offsets are from the window center and place the left end of the baseline.
-inline void drawText(game_vertex *vertices,
+inline void drawText(animated_vertex *vertices,
                      uint32_t *vertexCount,
                      const GlyphMesh& mesh,
                      float fontSize,

@@ -8,7 +8,7 @@ void AnimatedButton::init(const Uniforms& uniforms)
     mUniforms             = uniforms;
 }
 
-void AnimatedButton::BuildButton(game_vertex *vertices, uint32_t& vCount)
+void AnimatedButton::BuildButton(animated_vertex *vertices, uint32_t& vCount)
 {
     //==============================================
     //Button Circle

@@ -2,7 +2,7 @@
 
 #include "RectangleGeo.h"
 
-inline void drawSine (game_vertex *vertices,
+inline void drawSine (animated_vertex *vertices,
                       uint32_t *vertexCount,
                       float width,
                       float height,

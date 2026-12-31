@@ -13,13 +13,13 @@ void TextRenderer::init(const Uniforms& uniforms)
         FontParser font{PluginConfig::fontPath};
         mTitle      = GlyphGeometry::buildString(font, "+1");
         mTitleTwo   = GlyphGeometry::buildString(font, "-1");
-        mTitleThree = GlyphGeometry::buildString(font, "Time");
+        mTitleThree = GlyphGeometry::buildString(font, "Time (1s)");
     } catch (const std::exception& e) {
         std::cout << "Failed to build text: " << e.what() << "\n";
     }
 }
 
-void TextRenderer::BuildText(game_vertex *vertices, uint32_t& vCount)
+void TextRenderer::BuildText(animated_vertex *vertices, uint32_t& vCount)
 {
     //==============================================
     //+1
@@ -97,7 +97,7 @@ void TextRenderer::BuildText(game_vertex *vertices, uint32_t& vCount)
                260.f,
                -3.0f);
 
-    const uint32_t titleThreeCount = vCount - titleTwoStart;
+    const uint32_t titleThreeCount = vCount - titleThreeStart;
     if (titleThreeCount == 0) return;
 
     mRenderCommandEncoder->setVertexBytes(&mUniforms,

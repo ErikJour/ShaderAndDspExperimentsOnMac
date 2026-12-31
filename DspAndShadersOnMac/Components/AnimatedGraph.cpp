@@ -8,7 +8,7 @@ void AnimatedGraph::init(const Uniforms& uniforms)
 {
     mUniforms             = uniforms;
 }
-void AnimatedGraph::BuildXYAxes(game_vertex *vertices, uint32_t& vCount)
+void AnimatedGraph::BuildXYAxes(animated_vertex *vertices, uint32_t& vCount)
 {
 
 
@@ -75,7 +75,7 @@ void AnimatedGraph::BuildXYAxes(game_vertex *vertices, uint32_t& vCount)
                                           yAxisCount);
 }
 
-void AnimatedGraph::BuildBackgroundLines(game_vertex *vertices, uint32_t& vCount)
+void AnimatedGraph::BuildBackgroundLines(animated_vertex *vertices, uint32_t& vCount)
 {
 
     const uint32_t yAxisStart   = vCount;

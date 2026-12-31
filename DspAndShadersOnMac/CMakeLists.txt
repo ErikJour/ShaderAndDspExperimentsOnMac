@@ -32,11 +32,8 @@ add_executable(DspAndShaders MACOSX_BUNDLE
         Components/AnimatedBorder.h
         DataStructures/AnimatedRcu.cpp
         DataStructures/AnimatedRcu.h
-        Text/TextReader.h
         Text/TextRenderer.cpp
         Text/TextRenderer.h
-        Components/AnimatedSine.cpp
-        Components/AnimatedSine.h
         Components/AnimatedLine.cpp
         Components/AnimatedLine.h
         Geometries/LineGeo.h
