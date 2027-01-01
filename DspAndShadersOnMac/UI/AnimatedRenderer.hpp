@@ -58,7 +58,6 @@ private:
     AnimatedLine                                 mLine{};
     std::array<float, 256> mWindow {};
 
-
 };
 
 

@@ -31,8 +31,8 @@ inline void renderVoice(MyRenderer *renderer, const AudioBufferList *ioData, con
         }
 
         //Push data to spsc queue
-        renderer->mQueue.push(leftChannel, inNumberFrames);
-
+        renderer->mQueue.push(  leftChannel,
+                                inNumberFrames );
     }
 
 
