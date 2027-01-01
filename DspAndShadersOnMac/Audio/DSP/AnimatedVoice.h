@@ -11,38 +11,28 @@
 #include <cmath>
 
 
-float gainFactor = 0.9f;
+inline void renderVoice(MyRenderer *renderer, const AudioBufferList *ioData, const UInt32 inNumberFrames) {
 
-//======================================================================================
-inline void renderVoice(MyRenderer *renderer, AudioBufferList *ioData, UInt32 inNumberFrames) {
+    auto *leftChannel  = static_cast<float*>(ioData->mBuffers[0].mData);
+    auto *rightChannel = static_cast<float*>(ioData->mBuffers[1].mData);
 
-    auto *leftChannel  = (Float32 *) ioData->mBuffers[0].mData;
-    auto *rightChannel = (Float32 *) ioData->mBuffers[1].mData;
-
-    float silence = 0.0f;
-
+    if (inNumberFrames == 0) return;
     
-        for (int frame = 0; frame < inNumberFrames; ++frame) {
-            
-            float oscSample       = renderer->osc.nextValue();
-            float noiseSample     = renderer->noise.nextValue() * silence;
-            float sample          = (oscSample + noiseSample) * renderer->gain.applyGain(0.5f);
-            
-            float release         = renderer->env.nextValue();
-            
-            if (renderer->onOff) {
-                
-                (leftChannel)[frame]  = (rightChannel)[frame] = (sample) /** release*/;
-            }
-            //Ok, now an oscillator plays by holding down the bottom left square
-            else {
-                (leftChannel)[frame]   *= 0.0;
-                (rightChannel)[frame]  *= 0.0;
-                renderer->data.setOutputData(release);
-            }
-            
+        for (UInt32 frame = 0; frame < inNumberFrames; ++frame) {
+            constexpr float silence = 0.0f;
+
+            const float oscSample       = renderer->osc.nextValue();
+            const float noiseSample     = renderer->noise.nextValue() * silence;
+            const float sample          = (oscSample + noiseSample) * renderer->gain.applyGain(0.5f);
+
+            (leftChannel)[frame]  = (rightChannel)[frame] = (sample) /** release*/;
+
             renderer->currentSample++;
         }
-    
-    renderer->data.updateOutData();
-}
+
+        //Push data to spsc queue
+        renderer->mQueue.push(  leftChannel,
+                                inNumberFrames );
+    }
+
+

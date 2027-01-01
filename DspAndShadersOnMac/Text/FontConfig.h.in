@@ -1,0 +1,5 @@
+#pragma once
+
+namespace PluginConfig {
+    inline constexpr const char* fontPath = "@FONT_PATH@";
+}

@@ -33,16 +33,17 @@ void prepareToPlay(MyRenderer* renderer)
     renderer->delay.init(sampleRate);
     renderer->delay.setDelay(5000);
     renderer->env.level = 1.0f;
+
 }
 
 OSStatus processBlock(void *inRefCon,
-                      AudioUnitRenderActionFlags *ioActionFlags,
-                      const AudioTimeStamp *inTimeStamp,
-                      UInt32 inBusNumber,
+                      AudioUnitRenderActionFlags */*ioActionFlags*/,
+                      const AudioTimeStamp */*inTimeStamp*/,
+                      UInt32 /*inBusNumber*/,
                       UInt32 inNumberFrames,
                       AudioBufferList *ioData)
 {
-    auto *renderer = (MyRenderer*) inRefCon;
+    auto *renderer = static_cast<MyRenderer*>(inRefCon);
 
     renderVoice(renderer, ioData, inNumberFrames);
 
@@ -135,7 +136,7 @@ void renderAudio(MyRenderer* renderer)
 {
     renderer->outputUnit         = nullptr;
     renderer->startingFrameCount = 0.0;
-    renderer->data.outputData.store(0.0f, std::memory_order_relaxed);
+//    renderer->data.outputData.store(0.0f, std::memory_order_relaxed);
     //============================
     //Callback function
     //============================
@@ -151,10 +152,15 @@ void renderAudio(MyRenderer* renderer)
                "Could not start output unit");
 }
 
+void startAudio(MyRenderer* renderer) {
+    printf("Starting Audio Engine");
+    renderAudio(renderer);
+}
+
 
 void stopAudio(MyRenderer* renderer)
 {
-    printf("Stopping");
+    printf("Stopping Audio Engine");
     AudioOutputUnitStop(renderer->outputUnit);
     AudioUnitUninitialize(renderer->outputUnit);
     AudioComponentInstanceDispose(renderer->outputUnit);

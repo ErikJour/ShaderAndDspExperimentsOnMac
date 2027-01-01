@@ -13,13 +13,14 @@ struct Oscillator {
 
     double phase       = 0.0;
     double increment   = 0.0;
-    double mFrequency  = 400.0;
+    double mFrequency  = 200.23;
     double mSampleRate = 44100.0;
     
-    void setFrequency(double frequency) {
-        std::cout << "Called set freq" << std::endl;
+    void setFrequency(const double frequency) {
+
         mFrequency = frequency;
         prepareOscillator();
+
     }
     
     void setSampleRate(double sampleRate) { mSampleRate = sampleRate; }
@@ -28,11 +29,12 @@ struct Oscillator {
 
     float nextValue()
     {
-        auto sine = (Float32) sin(2 * M_PI * phase);
+        const auto sine = static_cast<float>(sin(2 * M_PI * phase));
         
         phase += increment;
         
-        if (phase >- 1.0) { phase -= 1.0; }
+        if  (phase >= 1.0)
+            { phase -= 1.0; }
         
         return sine;
     }

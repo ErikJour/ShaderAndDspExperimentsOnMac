@@ -11,12 +11,12 @@
 #endif
 
 #define GLOBAL_WIDTH  700
-#define GLOBAL_HEIGHT 394
+#define GLOBAL_HEIGHT 700
 
 #ifndef __METAL_VERSION__
 // CPU-only global variable declaration
 extern vector_float4 buttonColor;
-static const NSUInteger kMaxBuffers = 3;
+static constexpr NS::UInteger kMaxBuffers = 3;
 #endif
 
 //For clicked squares
@@ -25,7 +25,7 @@ typedef struct {
     bool         bottomLeft;
     bool         topRight;
     bool         bottomRight;
-    }Clicked;
+    } Clicked;
 
 //Uniforms for cpu to gpu data sharing
 typedef struct {
@@ -39,17 +39,19 @@ typedef struct {
 //Shader materials
 typedef enum :uint32_t {
 
-    MAT_BOTTOM_LEFT  = 0,
-    MAT_BOTTOM_RIGHT = 1,
-    MAT_TOP_LEFT     = 2,
-    MAT_TOP_RIGHT    = 3,
+    MAT_BOTTOM_LEFT = 0,
+    BUTTON          = 1,
+    MAT_GRID        = 2,
+    MAT_TEXT        = 3,
+    MAT_SINE        = 4,
     MAT_COUNT
 } MaterialId;
 
 //vertex buffers 
-struct game_vertex {
+struct animated_vertex {
     vector_float4 position;
     vector_float4 color;
+    vector_float2 uv;
 };
 
 struct Colors {
@@ -62,11 +64,11 @@ struct Colors {
 #ifndef __METAL_VERSION__
 // CPU-only C++ buffer structures
 struct VertexBuffer {
-    game_vertex *vertices;
+    animated_vertex *vertices;
     uint32_t     drawCount;
 };
 
-struct GameRenderCommands {
+struct AnimatedRenderCommands {
     VertexBuffer *vertexBuffer[3];
     uint32_t      currentFrame;
 };
