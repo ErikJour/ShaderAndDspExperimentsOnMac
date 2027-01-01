@@ -7,6 +7,6 @@ This project demonstrates setting up audio and graphics rendering engines on mac
 </p>
 
 <p align="center">
-  <img src="DspAndShadersOnMac/images/Day11.png" alt="Graph axes in a textured frame with a gradient circle in the lower left corner" width="600">
+  <img src="DspAndShadersOnMac/images/Day_13.png" alt="Red sine wave plotted from live audio on a grid with amplitude and time axes" width="600">
 </p>
 
