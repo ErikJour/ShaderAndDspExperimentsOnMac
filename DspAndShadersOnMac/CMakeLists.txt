@@ -40,6 +40,10 @@ add_executable(DspAndShaders MACOSX_BUNDLE
         Components/AnimatedLine.cpp
         Components/AnimatedLine.h
         DataStructures/AnimatedMailbox.h
+        DataStructures/AnimatedMailbox.cpp
+        DataStructures/AnimatedShared.h
+        DataStructures/SPSCQueue.h
+        DataStructures/SPSCQueue.cpp
 )
 
 set_target_properties(DspAndShaders PROPERTIES

@@ -9,13 +9,15 @@ inline float4 fragmentSine(RasterizerData in,
     return float4(1.0, 0.0, 0.0, 1.0);
 }
 
-//To replace with buffer and sample-based sin generation via the audio data
-inline float4 vertexSine(float2 uv, float2 position)
+inline float4 vertexSine(float2 uv, float2 position, constant float* samples)
 {
-    const float amplitude = .714; //height of grid
-    const float twoPi     = 2.0 * M_PI_F;
+    const float amplitude = 0.714; //This is grid height / window height
 
-    position.y += amplitude * sin(twoPi * uv.x);
+    //Index which is uv.x * (buffer size - 1) -> this should really be a uniform of window size
+    const uint index = uint(uv.x * 255.0);
+
+    //output, position.y, is amplitude times window[index]
+    position.y += amplitude * samples[index];
 
     return float4(position, 0.0, 1.0);
 }

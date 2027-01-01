@@ -163,6 +163,7 @@ void AnimatedRenderer::Draw(const MTK::View *view) {
     color0->setClearColor(MTL::ClearColor::Make(0.0, 0.0, 0.0, 1.0));
 
     mRenderCommandEncoder         = commandBuffer->renderCommandEncoder(renderPassDescriptor);
+
     if (mRenderCommandEncoder) {
         mBorder.mRenderCommandEncoder = mRenderCommandEncoder;
         mButton.mRenderCommandEncoder = mRenderCommandEncoder;
@@ -192,7 +193,12 @@ void AnimatedRenderer::Draw(const MTK::View *view) {
                                              GLOBAL_HEIGHT };
 
     SetUniforms();
-
+    //=======================================================================
+    UpdateWaveform();
+    mRenderCommandEncoder->setVertexBytes(mWindow.data(),
+                                          mWindow.size() * sizeof(float),
+                                          12);
+    //=======================================================================
     RenderMeshes(vertices);
 
     mRenderCommandEncoder->endEncoding();
@@ -235,7 +241,17 @@ void AnimatedRenderer::setBottomLeftClicked(bool clicked)
     mUniforms.clickedSquare.bottomLeft  = clicked;
     //Turn on the audio
     mAudioRenderer->onOff               = true;
-    mAudioRenderer->osc.setFrequency(349.23);
+    mAudioRenderer->osc.setFrequency(200.23);
+}
+
+void AnimatedRenderer::UpdateWaveform()
+{
+    std::array<float, 256> chunk{};
+
+    while (const size_t n = mAudioRenderer->mQueue.pop(chunk.data(), chunk.size())) {
+        std::move(mWindow.begin() + n, mWindow.end(), mWindow.begin());
+        std::copy_n(chunk.begin(), n, mWindow.end() - n);
+    }
 }
 
 

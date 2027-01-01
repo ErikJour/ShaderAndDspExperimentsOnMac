@@ -22,7 +22,7 @@ AppDelegate::~AppDelegate() {
 void AppDelegate::applicationDidFinishLaunching(NS::Notification* notification)
 {
 
-    //startAudio(&mAudioRenderer);
+    startAudio(&mAudioRenderer);
 
     ParseFont(fontPath);
 

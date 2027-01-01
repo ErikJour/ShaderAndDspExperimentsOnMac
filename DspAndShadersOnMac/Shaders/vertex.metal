@@ -4,7 +4,8 @@
 
 vertex RasterizerData vertexMain(uint vertexID [[ vertex_id ]],
                                 constant animated_vertex *vertexArray [[ buffer(0) ]],
-                                constant Uniforms &uniforms [[buffer(11)]])
+                                constant Uniforms &uniforms [[buffer(11)]],
+                                constant float* samples [[buffer(12)]])
 {
     RasterizerData out;
 
@@ -21,7 +22,7 @@ vertex RasterizerData vertexMain(uint vertexID [[ vertex_id ]],
     switch (uniforms.materialId)
     {
         case MAT_SINE:
-                out.position = vertexSine(uv, normalized);
+                out.position = vertexSine(uv, normalized, samples);
                 break;
 
         case MAT_BOTTOM_LEFT:

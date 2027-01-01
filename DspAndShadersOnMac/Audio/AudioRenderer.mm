@@ -33,6 +33,7 @@ void prepareToPlay(MyRenderer* renderer)
     renderer->delay.init(sampleRate);
     renderer->delay.setDelay(5000);
     renderer->env.level = 1.0f;
+
 }
 
 OSStatus processBlock(void *inRefCon,

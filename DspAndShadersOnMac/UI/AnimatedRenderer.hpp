@@ -36,6 +36,7 @@ public:
     void MouseDown(float x, float y);
     void MouseUp(float x, float y);
     void setBottomLeftClicked(bool clicked);
+    void UpdateWaveform();
    
 private:
     MTL::Device*                                 mDevice;
@@ -55,6 +56,8 @@ private:
     AnimatedGraph                                mGraph{};
     TextRenderer                                 mText{};
     AnimatedLine                                 mLine{};
+    std::array<float, 256> mWindow {};
+
 
 };
 
